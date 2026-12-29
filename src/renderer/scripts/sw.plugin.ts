@@ -18,8 +18,9 @@ import { shortSha256 } from './hash.ts';
 //          after our hashed assets and index.html when deploying our Web app (see .github/workflows/cd.yml and
 //          .github/workflows/cddev.yml), so that it never precaches files that are not available yet.
 
-const SW_SOURCE = path.join(import.meta.dirname, '..', 'src', 'sw.ts');
 const SW_FILE_NAME = 'sw.js';
+
+const swSource = path.join(import.meta.dirname, '..', 'src', 'sw.ts');
 
 export const serviceWorkerPlugin = (runtimeCacheId: string): vite.Plugin => {
   return {
@@ -47,7 +48,7 @@ export const serviceWorkerPlugin = (runtimeCacheId: string): vite.Plugin => {
 
       // Compile our service worker and replace its placeholders.
 
-      let code = (await vite.transformWithOxc(fs.readFileSync(SW_SOURCE, 'utf8'), SW_SOURCE)).code;
+      let code = (await vite.transformWithOxc(fs.readFileSync(swSource, 'utf8'), swSource)).code;
 
       for (const [placeholder, value] of Object.entries({
         __SW_APP_CACHE_ID__: appCacheId,

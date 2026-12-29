@@ -608,14 +608,11 @@ export const validateUiJson = (uiJson: UiJson | undefined, options?: ValidateUiJ
   uiJson = cleanUiJson(uiJson);
 
   // Check the UI JSON against our schema.
-
-  const validator = new dependencies._jsonSchema.Validator();
-
   // Note: an input can be either a discrete input or a scalar input, depending on whether it has possible values, so we
   //       check each input against the schema of its kind (rather than against either of them, which would result in
   //       errors for both kinds of inputs whenever an input has an issue).
 
-  const discreteInputSchema: Record<string, unknown> = {
+  const DISCRETE_INPUT_SCHEMA: Record<string, unknown> = {
     additionalProperties: false,
     properties: {
       defaultValue: {
@@ -656,7 +653,7 @@ export const validateUiJson = (uiJson: UiJson | undefined, options?: ValidateUiJ
     type: 'object'
   };
 
-  const scalarInputSchema: Record<string, unknown> = {
+  const SCALAR_INPUT_SCHEMA: Record<string, unknown> = {
     additionalProperties: false,
     properties: {
       defaultValue: {
@@ -689,8 +686,10 @@ export const validateUiJson = (uiJson: UiJson | undefined, options?: ValidateUiJ
     type: 'object'
   };
 
+  const validator = new dependencies._jsonSchema.Validator();
   const inputSchemas: Record<string, unknown>[] = (Array.isArray(uiJson.input) ? uiJson.input : []).map(
-    (input: unknown) => (common.isObject(input) && 'possibleValues' in input ? discreteInputSchema : scalarInputSchema)
+    (input: unknown) =>
+      common.isObject(input) && 'possibleValues' in input ? DISCRETE_INPUT_SCHEMA : SCALAR_INPUT_SCHEMA
   );
   const schema: Record<string, unknown> = {
     additionalProperties: false,

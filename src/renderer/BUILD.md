@@ -32,6 +32,7 @@
 | `build:lib`           | Build OpenCOR's Web app as a library                           |
 | `changelog:check`     | Check that the changelog has an entry for the current version  |
 | `clean`               | Clean OpenCOR's environment                                    |
+| `conventions:check`   | Check that the code follows some of our conventions            |
 | `dependencies:update` | Update the package's dependencies                              |
 | `dev`                 | (Build and) start the development version of OpenCOR's Web app |
 | `format`              | Format the code                                                |

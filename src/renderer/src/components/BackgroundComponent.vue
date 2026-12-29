@@ -6,7 +6,7 @@
         <img class="logo" src="../assets/logo.svg" alt="OpenCOR" />
         <template v-if="actions">
           <div ref="actionsRef" class="actions opencor-panel">
-            <button v-for="action in ACTIONS" :key="action.label" class="action"
+            <button v-for="action in actionItems" :key="action.label" class="action"
               type="button"
               @mousedown.prevent
               @click="action.command"
@@ -27,6 +27,7 @@
               Note: the remove button of a recent file has an accessible name that says which recent file it removes, so
                     that the remove buttons of our recent files can be told apart (e.g., by a screen reader).
               -->
+
               <div v-for="recentFile in recentFiles" :key="recentFile.path" class="recent-file-row">
                 <button class="recent-file"
                   type="button"
@@ -52,7 +53,7 @@
       </div>
       <div class="footer">
         <span>Version {{ currentVersion }}</span>
-        <span class="footer-copyright"> · Copyright © {{ COPYRIGHT }}</span>
+        <span class="footer-copyright"> · Copyright © {{ copyright }}</span>
       </div>
     </div>
   </div>
@@ -62,7 +63,7 @@
 import * as vue from 'vue';
 
 import * as common from '../common/common';
-import { COPYRIGHT } from '../common/constants';
+import { copyright } from '../common/constants';
 import { vHint } from '../common/hint';
 import { currentVersion } from '../common/version';
 
@@ -156,7 +157,7 @@ const shortcut = (windowsOrLinuxShortcut: string, macOsShortcut: string): string
   return isWindowsOrLinux ? windowsOrLinuxShortcut : isMacOs ? macOsShortcut : undefined;
 };
 
-const ACTIONS: { label: string; icon: string; shortcut?: string; command: () => void }[] = [
+const actionItems: { label: string; icon: string; shortcut?: string; command: () => void }[] = [
   {
     label: 'Open...',
     icon: 'pi pi-folder-open',
@@ -277,7 +278,7 @@ const ACTIONS: { label: string; icon: string; shortcut?: string; command: () => 
 
 /**
  * An action, which is a plain <button>, so we cannot rely on a global button reset (e.g., when OpenCOR is embedded in a
- * host app without one), hence we explicitly set its padding, border, background and font.
+ * host app without one), hence we explicitly set its padding, border, background, and font.
  */
 
 .action {
@@ -357,7 +358,7 @@ const ACTIONS: { label: string; icon: string; shortcut?: string; command: () => 
 
 /**
  * A recent file, which is a plain <button>, so we cannot rely on a global button reset (e.g., when OpenCOR is embedded
- * in a host app without one), hence we explicitly set its padding, border, background and font.
+ * in a host app without one), hence we explicitly set its padding, border, background, and font.
  */
 
 .recent-file {
@@ -391,7 +392,7 @@ const ACTIONS: { label: string; icon: string; shortcut?: string; command: () => 
  *          focus, except on a device without hover (e.g., a tablet), where it couldn't otherwise be revealed before
  *          being tapped, yet it would still be tappable (since it is only transparent).
  * Note #2: the remove button of a recent file is a plain <button>, so we cannot rely on a global button reset (e.g.,
- *          when OpenCOR is embedded in a host app without one), hence we explicitly set its padding, border and
+ *          when OpenCOR is embedded in a host app without one), hence we explicitly set its padding, border, and
  *          background colour.
  */
 

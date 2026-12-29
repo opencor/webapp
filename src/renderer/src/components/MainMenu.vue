@@ -3,6 +3,7 @@
   Note: our menubar is never turned into a hamburger menu (which PrimeVue does below its breakpoint), hence our
         breakpoint of 0px.
   -->
+
   <Menubar ref="menuBarRef" :id="props.id" :model="items" breakpoint="0px" :pt="MENUBAR_PT">
     <template #item="{ item, props, root }">
       <a v-bind="props.action">
@@ -160,9 +161,10 @@ const recentFileLabel = (filePath: string): string => {
     return filePath;
   }
 
+  const MAX_END_LENGTH = MAX_RECENT_FILE_LABEL_LENGTH - MIN_RECENT_FILE_LABEL_START_LENGTH - 1;
+
   const fileNameIndex = Math.max(filePath.lastIndexOf('/'), filePath.lastIndexOf('\\'));
-  const maxEndLength = MAX_RECENT_FILE_LABEL_LENGTH - MIN_RECENT_FILE_LABEL_START_LENGTH - 1;
-  const endLength = fileNameIndex >= 0 ? Math.min(filePath.length - fileNameIndex, maxEndLength) : maxEndLength;
+  const endLength = fileNameIndex >= 0 ? Math.min(filePath.length - fileNameIndex, MAX_END_LENGTH) : MAX_END_LENGTH;
   const startLength = MAX_RECENT_FILE_LABEL_LENGTH - endLength - 1;
 
   return `${filePath.slice(0, startLength)}…${filePath.slice(-endLength)}`;
@@ -272,6 +274,7 @@ const menuItems = vue.computed(() => [
         }
       },
       // Note: without a directory picker, access cannot be granted to a folder (see webAppFolders.ts).
+
       ...(hasDirectoryPicker
         ? [
             {
@@ -367,6 +370,7 @@ const menuItems = vue.computed(() => [
       },
       { separator: true },
       // Note: without a save file picker, saving a file means downloading it, so we only offer to download it.
+
       ...(hasSaveFilePicker
         ? [
             {
@@ -994,8 +998,8 @@ useOpenCORKeyStroke((event: KeyboardEvent) => {
  * Our "New version available" link, which is centred in our menubar, unless our menubar is too narrow for it not to
  * overlap our root items, in which case it is shown at the end of our menubar (before our theme widget, if any).
  * Note: our link is a plain <button>, so we cannot rely on a global button reset (e.g., when OpenCOR is embedded in a
- *       host app without one), hence we explicitly set its border, background colour and font family (but not its whole
- *       font since its line height comes from its text-xs class).
+ *       host app without one), hence we explicitly set its border, background colour, and font family (but not its
+ *       whole font since its line height comes from its text-xs class).
  */
 
 .update-link {

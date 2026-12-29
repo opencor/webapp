@@ -55,21 +55,21 @@ const sw = self as unknown as ServiceWorkerGlobalScope;
 
 const scopeUrl = sw.registration.scope;
 const scope = new URL(scopeUrl);
-const CACHE_PREFIX = `opencor|${scopeUrl}|`;
-const APP_CACHE = `${CACHE_PREFIX}app|${__SW_APP_CACHE_ID__}`;
-const RUNTIME_CACHE = `${CACHE_PREFIX}runtime|${__SW_RUNTIME_CACHE_ID__}`;
-const STATE_CACHE = `${CACHE_PREFIX}state`;
-const STALE_CLIENTS_KEY = new URL('__opencor-sw-stale-clients__', scopeUrl).href;
+const cachePrefix = `opencor|${scopeUrl}|`;
+const appCacheName = `${cachePrefix}app|${__SW_APP_CACHE_ID__}`;
+const runtimeCacheName = `${cachePrefix}runtime|${__SW_RUNTIME_CACHE_ID__}`;
+const stateCacheName = `${cachePrefix}state`;
+const staleClientsKey = new URL('__opencor-sw-stale-clients__', scopeUrl).href;
 
 // Return the names of the caches of our previous versions, if any.
 
 const oldCacheNames = async (): Promise<string[]> => {
   return (await caches.keys()).filter(
     (cacheName: string) =>
-      cacheName.startsWith(CACHE_PREFIX) &&
-      cacheName !== APP_CACHE &&
-      cacheName !== RUNTIME_CACHE &&
-      cacheName !== STATE_CACHE
+      cacheName.startsWith(cachePrefix) &&
+      cacheName !== appCacheName &&
+      cacheName !== runtimeCacheName &&
+      cacheName !== stateCacheName
   );
 };
 
@@ -85,11 +85,11 @@ const cacheNameFor = (url: URL): string | null => {
     const relativePath = url.pathname.slice(scope.pathname.length);
 
     if (relativePath.startsWith('assets/') && HASHED_ASSET_REGEX.test(relativePath.slice('assets/'.length))) {
-      return APP_CACHE;
+      return appCacheName;
     }
 
     if (relativePath.startsWith('celldl/')) {
-      return RUNTIME_CACHE;
+      return runtimeCacheName;
     }
   }
 
@@ -97,18 +97,18 @@ const cacheNameFor = (url: URL): string | null => {
   //       scope (see src/common/celldlRuntime.ts), e.g., when our scope is https://opencor.ws/appdev/.
 
   if (url.origin === 'https://opencor.ws' && url.pathname.startsWith('/app/celldl/')) {
-    return RUNTIME_CACHE;
+    return runtimeCacheName;
   }
 
   if (
     (url.origin === scope.origin || url.origin === 'https://opencor.ws') &&
     url.pathname.includes('/libopencor/downloads/wasm/')
   ) {
-    return RUNTIME_CACHE;
+    return runtimeCacheName;
   }
 
   if (JSDELIVR_HOSTS.has(url.host) && JSDELIVR_VERSIONED_PATH_REGEX.test(url.pathname)) {
-    return RUNTIME_CACHE;
+    return runtimeCacheName;
   }
 
   return null;
@@ -127,7 +127,7 @@ const isCacheable = (response: Response): boolean => {
 //          it to the given cache, so that we keep it once those caches get deleted.
 
 const cachedFile = async (url: string, cacheName: string): Promise<Response | undefined> => {
-  for (const currentCacheName of [APP_CACHE, RUNTIME_CACHE]) {
+  for (const currentCacheName of [appCacheName, runtimeCacheName]) {
     const response = await (await caches.open(currentCacheName)).match(url, { ignoreVary: true });
 
     if (response) {
@@ -192,9 +192,9 @@ const fetchCacheable = async (request: Request | string): Promise<Response> => {
 sw.addEventListener('install', (event: ExtendableEvent) => {
   event.waitUntil(
     (async () => {
-      const appCache = await caches.open(APP_CACHE);
+      const appCache = await caches.open(appCacheName);
       const oldAppCacheNames = (await caches.keys()).filter(
-        (cacheName: string) => cacheName.startsWith(`${CACHE_PREFIX}app|`) && cacheName !== APP_CACHE
+        (cacheName: string) => cacheName.startsWith(`${cachePrefix}app|`) && cacheName !== appCacheName
       );
 
       const precacheFile = async (url: string): Promise<void> => {
@@ -240,8 +240,8 @@ sw.addEventListener('install', (event: ExtendableEvent) => {
 //       kept in our state cache since our global variables don't survive our service worker being stopped.
 
 const deleteOldCachesIfUnused = async (): Promise<void> => {
-  const stateCache = await caches.open(STATE_CACHE);
-  const staleClientsResponse = await stateCache.match(STALE_CLIENTS_KEY);
+  const stateCache = await caches.open(stateCacheName);
+  const staleClientsResponse = await stateCache.match(staleClientsKey);
 
   if (staleClientsResponse) {
     const staleClientIds = (await staleClientsResponse.json()) as string[];
@@ -257,7 +257,7 @@ const deleteOldCachesIfUnused = async (): Promise<void> => {
   }
 
   await Promise.all((await oldCacheNames()).map((cacheName: string) => caches.delete(cacheName)));
-  await stateCache.delete(STALE_CLIENTS_KEY);
+  await stateCache.delete(staleClientsKey);
 };
 
 // Activate our service worker by taking control of the pages that are not controlled by us yet (e.g., the one that
@@ -271,8 +271,8 @@ sw.addEventListener('activate', (event: ExtendableEvent) => {
         (client: { readonly id: string }) => client.id
       );
 
-      await (await caches.open(STATE_CACHE)).put(
-        STALE_CLIENTS_KEY,
+      await (await caches.open(stateCacheName)).put(
+        staleClientsKey,
         new Response(JSON.stringify(clientIds), { headers: { 'Content-Type': 'application/json' } })
       );
 
@@ -304,7 +304,7 @@ const handleNavigation = async (event: FetchEvent): Promise<Response> => {
       event.waitUntil(
         (async () => {
           if (await isOwnIndexHtml(responseCopy.clone())) {
-            await (await caches.open(APP_CACHE)).put(scopeUrl, responseCopy);
+            await (await caches.open(appCacheName)).put(scopeUrl, responseCopy);
           }
         })()
       );
@@ -312,7 +312,7 @@ const handleNavigation = async (event: FetchEvent): Promise<Response> => {
 
     return response;
   } catch (error: unknown) {
-    const cachedResponse = await (await caches.open(APP_CACHE)).match(scopeUrl);
+    const cachedResponse = await (await caches.open(appCacheName)).match(scopeUrl);
 
     if (cachedResponse) {
       return cachedResponse;

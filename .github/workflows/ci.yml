@@ -27,6 +27,8 @@ jobs:
             os: macos-15
           - name: Changelog
             os: ubuntu-26.04
+          - name: Code conventions
+            os: ubuntu-26.04
           - name: Code formatting
             os: ubuntu-26.04
           - name: Linting
@@ -47,9 +49,10 @@ jobs:
       - name: Install CMake and Ninja
         uses: lukka/get-cmake@latest
       - name: Install Node.js
-        if: ${{ matrix.name != 'Changelog' && matrix.name != 'Code formatting' && matrix.name != 'Linting' && matrix.name != 'Type checking' }}
+        if: ${{ matrix.name != 'Changelog' && matrix.name != 'Code conventions' && matrix.name != 'Code formatting' && matrix.name != 'Linting' && matrix.name != 'Type checking' }}
         # cmake-js, which we use to build libOpenCOR.node, is run using Node.js and requires a recent version of it (see
         # the "engines" field in its package.json), which is not necessarily the version that comes with our runners.
+
         uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'
@@ -58,10 +61,10 @@ jobs:
       - name: OpenCOR dependencies
         run: bun install --frozen-lockfile
       - name: Build OpenCOR
-        if: ${{ matrix.name != 'Changelog' && matrix.name != 'Code formatting' && matrix.name != 'Linting' && matrix.name != 'Type checking' }}
+        if: ${{ matrix.name != 'Changelog' && matrix.name != 'Code conventions' && matrix.name != 'Code formatting' && matrix.name != 'Linting' && matrix.name != 'Type checking' }}
         run: bun run build
       - name: Build OpenCOR's Web app
-        if: ${{ matrix.name != 'Changelog' && matrix.name != 'Code formatting' && matrix.name != 'Linting' && matrix.name != 'Type checking' }}
+        if: ${{ matrix.name != 'Changelog' && matrix.name != 'Code conventions' && matrix.name != 'Code formatting' && matrix.name != 'Linting' && matrix.name != 'Type checking' }}
         env:
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
@@ -69,7 +72,7 @@ jobs:
           VITE_FIREBASE_MEASUREMENT_ID: ${{ secrets.VITE_FIREBASE_MEASUREMENT_ID }}
         run: bun build:web
       - name: Build OpenCOR as a library
-        if: ${{ matrix.name != 'Changelog' && matrix.name != 'Code formatting' && matrix.name != 'Linting' && matrix.name != 'Type checking' }}
+        if: ${{ matrix.name != 'Changelog' && matrix.name != 'Code conventions' && matrix.name != 'Code formatting' && matrix.name != 'Linting' && matrix.name != 'Type checking' }}
         run: |
           cd src/renderer
           bun install --frozen-lockfile
@@ -77,6 +80,9 @@ jobs:
       - name: Changelog
         if: ${{ matrix.name == 'Changelog' }}
         run: bun changelog:check
+      - name: Code conventions
+        if: ${{ matrix.name == 'Code conventions' }}
+        run: bun conventions:check
       - name: Code formatting
         if: ${{ matrix.name == 'Code formatting' }}
         run: bun format:check

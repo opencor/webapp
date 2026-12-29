@@ -20,6 +20,7 @@
         Note: our clear button is a real button (rather than an input icon) so that it can be used with the keyboard,
               but it is styled and positioned like an input icon (see .p-inputicon).
         -->
+
         <button v-if="url" ref="clearButtonRef" class="p-inputicon clear-button pi pi-times" type="button" v-hint="'Clear'"
           @mousedown.prevent
           @blur="onBlur"

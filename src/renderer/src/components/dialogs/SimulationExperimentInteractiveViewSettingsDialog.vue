@@ -652,6 +652,7 @@
             Note: our popover is modal (as far as PrimeVue is concerned), so our issues get the keyboard focus when they
                   are shown (see the autofocus attribute and onIssuesPopoverHide()).
             -->
+
             <div class="issues-popover-content" tabindex="-1" autofocus>
               <IssuesView :issues="activeIssues" :extraSpace="false" />
             </div>
@@ -739,9 +740,9 @@ const DEFAULT_TAB = 'interactive';
 const DEFAULT_INTERACTIVE_TAB = 'simulationInputs';
 const MAX_PLOTS = 9;
 
-function deepCloneSettings(
+const deepCloneSettings = (
   settings: SimulationExperimentInteractiveViewSettings
-): SimulationExperimentInteractiveViewSettings {
+): SimulationExperimentInteractiveViewSettings => {
   // Perform a deep clone of our settings.
   // Note: our external data values (i.e. Float64Arrays) are shared rather than copied (see cloneUiJson()), which is
   //       fine since we never modify them in place.
@@ -761,7 +762,7 @@ function deepCloneSettings(
   locApi.normaliseUiJson(uiJson);
 
   return deepClonedSettings;
-}
+};
 
 const addToast = useOpenCORToast();
 const localSettings = vue.ref<SimulationExperimentInteractiveViewSettings>(deepCloneSettings(props.settings));
@@ -938,6 +939,7 @@ const numberOfDataPoints = vue.computed<string>(() => {
 
   return res;
 });
+
 // The issues with our simulation settings, by field, so that a field with issues can be shown as invalid.
 
 type SimulationField = 'initialPoint' | 'startingPoint' | 'endingPoint' | 'pointInterval';

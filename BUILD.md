@@ -55,6 +55,7 @@
 | `build:web`           | Build OpenCOR's Web app                                                    |
 | `changelog:check`     | Check that the changelog has an entry for the current version              |
 | `clean`               | Clean OpenCOR's environment                                                |
+| `conventions:check`   | Check that the code follows some of our conventions                        |
 | `dependencies:update` | Update all dependencies                                                    |
 | `dev`                 | (Build and) start the development version of OpenCOR and OpenCOR's Web app |
 | `dev:web`             | (Build and) start the development version of OpenCOR's Web app             |

@@ -1,6 +1,6 @@
 import type { Config } from 'tailwindcss';
 
-const config: Config = {
+const CONFIG: Config = {
   content: ['index.html', 'src/**/*.{vue,ts}'],
   important: '.opencor',
   theme: {
@@ -8,4 +8,4 @@ const config: Config = {
   }
 };
 
-export default config;
+export default CONFIG;

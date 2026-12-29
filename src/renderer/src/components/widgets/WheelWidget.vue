@@ -70,6 +70,8 @@ import * as vue from 'vue';
 
 import type { WheelProps } from '../../common/vueCommon';
 
+const position = defineModel<number>({ required: true });
+
 const props = defineProps<WheelProps>();
 
 const WHEEL_WIDTH = 120;
@@ -96,8 +98,6 @@ const SCROLL_RANGE = 1500; // How much our wheel must be scrolled (in pixels) to
 const LINE_HEIGHT = 16; // Height of a line (in pixels), for scrolls that are expressed in lines (e.g., in Firefox).
 const KEY_STEP = 0.02;
 const PAGE_KEY_STEP = 0.1;
-
-const position = defineModel<number>({ required: true });
 
 // Our number of steps, if any, which must be a whole number that is at least one (e.g., not 0 or 2.5).
 
@@ -127,12 +127,12 @@ const scale = vue.computed<{ tickCount: number; tickSpacing: number; dragRange: 
     };
   }
 
-  const scaleAngle = DEFAULT_DRAG_RANGE / WHEEL_RADIUS / DEGREES_TO_RADIANS;
-  const tickCount = Math.max(1, Math.round(scaleAngle / TICK_SPACING));
+  const SCALE_ANGLE = DEFAULT_DRAG_RANGE / WHEEL_RADIUS / DEGREES_TO_RADIANS;
+  const TICK_COUNT = Math.max(1, Math.round(SCALE_ANGLE / TICK_SPACING));
 
   return {
-    tickCount,
-    tickSpacing: scaleAngle / tickCount,
+    tickCount: TICK_COUNT,
+    tickSpacing: SCALE_ANGLE / TICK_COUNT,
     dragRange: DEFAULT_DRAG_RANGE
   };
 });

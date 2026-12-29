@@ -4,13 +4,14 @@
            page), so it is a container (named opencor-dialog) that can be queried to know whether our dialog should use
            a narrow layout (see, for instance, AboutDialog.vue).
   Note #2: our width depends on our size (see DIALOG_WIDTHS below), but we never get wider than OpenCOR (minus some
-           margin), e.g. on a narrow screen.
+           margin), e.g., on a narrow screen.
   Note #3: our content clips its contents (since it can be scrolled), so it has some vertical padding, which it takes
            from our header and footer (using negative margins), for the focus ring of an element at its top or bottom
            (e.g., a button in the header of a section of a settings dialog) to be fully visible (see
            --opencor-focus-ring-extent in app.css).
   Note #4: we handle Escape ourselves (see onDocumentKeyDown() below).
   -->
+
   <Dialog ref="dialogRef" :modal="true" appendTo="self" :closeOnEscape="false"
     :style="{ width: DIALOG_WIDTHS[size], maxWidth: 'calc(100% - 2rem)' }"
     :pt:mask:style="{
@@ -93,7 +94,7 @@ let mutationObserver: MutationObserver | null = null;
 let shown = false;
 
 const checkDialogPosition = () => {
-  // Make sure that our dialog remains within the requested element, if any, or within our mask (i.e., within the whole
+  // Make sure that our dialog remains within the requested element, if any, or within our mask (i.e. within the whole
   // of OpenCOR) if no element is requested.
 
   if (dialogElement instanceof HTMLElement && containerElement instanceof HTMLElement) {
@@ -106,7 +107,7 @@ const checkDialogPosition = () => {
 };
 
 const centreDialog = () => {
-  // Centre our dialog over the requested element, if any, or over our mask (i.e., over the whole of OpenCOR) if no
+  // Centre our dialog over the requested element, if any, or over our mask (i.e. over the whole of OpenCOR) if no
   // element is requested.
   // Note: our dialog is centred within the padding box of our mask, so we pad our mask so that its padding box matches
   //       the requested element. We use !important since our mask may otherwise be padded (see .with-main-menu in

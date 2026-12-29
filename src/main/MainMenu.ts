@@ -289,7 +289,7 @@ export const enableDisableMainMenu = (enable: boolean): void => {
     // Note: it is also part of our disabled menu (e.g., while a dialog is open), so that our window can always be
     //       minimised.
 
-    const windowMenu: electron.MenuItemConstructorOptions = {
+    const WINDOW_MENU: electron.MenuItemConstructorOptions = {
       role: 'windowMenu'
     };
 
@@ -354,7 +354,7 @@ export const enableDisableMainMenu = (enable: boolean): void => {
       menu.push(toolsMenu);
 
       if (isMacOs()) {
-        menu.push(windowMenu);
+        menu.push(WINDOW_MENU);
       }
 
       menu.push(helpMenu);
@@ -368,7 +368,7 @@ export const enableDisableMainMenu = (enable: boolean): void => {
       menu.push(editMenu);
 
       if (isMacOs()) {
-        menu.push(windowMenu);
+        menu.push(WINDOW_MENU);
       }
 
       disabledMenu = electron.Menu.buildFromTemplate(menu);

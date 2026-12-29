@@ -1,7 +1,7 @@
 // Note: this is a very simple HTTP server to serve the renderer files from out/renderer. This is needed so that we can
-// authenticate with GitHub OAuth when running the packaged version of OpenCOR. This means that we can get away with not
-// checking a lot of things since the server is only accessible from localhost and only serves our own files. Still, we
-// must make sure that a request cannot result in an exception being thrown in our main process.
+//       authenticate with GitHub OAuth when running the packaged version of OpenCOR. This means that we can get away
+//       with not checking a lot of things since the server is only accessible from localhost and only serves our own
+//       files. Still, we must make sure that a request cannot result in an exception being thrown in our main process.
 
 import { createReadStream, promises as fs } from 'node:fs';
 import http from 'node:http';
@@ -38,7 +38,6 @@ export const startRendererServer = async (preferredPort: number = 0): Promise<st
   // Create and start our HTTP server.
   // Note: we only support the MIME types that are needed by our renderer (check the files in out/renderer).
 
-  const rendererDistPath = path.resolve(import.meta.dirname, '../../out/renderer');
   const MIME_TYPES: Record<string, string> = {
     '.css': 'text/css',
     '.eot': 'application/vnd.ms-fontobject',
@@ -50,6 +49,8 @@ export const startRendererServer = async (preferredPort: number = 0): Promise<st
     '.woff': 'font/woff',
     '.woff2': 'font/woff2'
   };
+
+  const rendererDistPath = path.resolve(import.meta.dirname, '../../out/renderer');
 
   const notFound = (response: http.ServerResponse): void => {
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=UTF-8' });

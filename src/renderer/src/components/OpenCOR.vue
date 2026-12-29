@@ -178,7 +178,7 @@ import * as initialisation from '../common/initialisation';
 import * as locCommon from '../common/locCommon';
 import { settings } from '../common/settings';
 import * as version from '../common/version';
-import { useViewRegistry, ViewCategory } from '../common/viewRegistry';
+import { useViewRegistry, VIEW_CATEGORIES } from '../common/viewRegistry';
 import * as vueCommon from '../common/vueCommon';
 import * as webAppFolders from '../common/webAppFolders';
 import * as webAppSession from '../common/webAppSession';
@@ -1160,9 +1160,9 @@ if (!electronApi) {
 // Note #7: our main menu handles Escape itself, so that it can return the keyboard focus to where it was before it got
 //          it using its keyboard shortcut (see MainMenu.vue).
 
-const focusRingHidden = vue.ref<boolean>(false);
-
 const MODIFIER_KEYS = ['Alt', 'AltGraph', 'Control', 'Meta', 'Shift'];
+
+const focusRingHidden = vue.ref<boolean>(false);
 
 const onEscapeKeyDown = (event: KeyboardEvent): void => {
   // Cancel the loading of remote models or external data, if any, as if their Cancel button had been pressed (see our
@@ -1546,6 +1546,7 @@ interface FileInfo {
   beingOpened?: Promise<void>;
   // Note: if the file is already being opened (i.e. it doesn't have a file tab yet), then a promise that gets resolved
   //       once the file has been opened (or not).
+
   file: locApi.File | null;
   filePath: string;
   canonicalFilePath: string;
@@ -3151,7 +3152,7 @@ vue.onMounted(() => {
 
   viewRegistry.register({
     id: 'celldl-editor',
-    category: ViewCategory.Editing,
+    category: VIEW_CATEGORIES.Editing,
     label: 'CellDL Editor',
     icon: { url: celldlIcon },
     component: vue.defineAsyncComponent(() => import('./views/CellDLEditorView.vue')),
@@ -3161,7 +3162,7 @@ vue.onMounted(() => {
 
   viewRegistry.register({
     id: 'simulation-experiment-standard',
-    category: ViewCategory.Simulation,
+    category: VIEW_CATEGORIES.Simulation,
     label: 'Standard Simulation Experiment',
     icon: 'pi pi-chart-line',
     component: SimulationExperimentStandardView,
@@ -3170,7 +3171,7 @@ vue.onMounted(() => {
 
   viewRegistry.register({
     id: 'simulation-experiment-interactive',
-    category: ViewCategory.Simulation,
+    category: VIEW_CATEGORIES.Simulation,
     label: 'Interactive Simulation Experiment',
     icon: 'pi pi-sliders-h',
     component: SimulationExperimentInteractiveView,

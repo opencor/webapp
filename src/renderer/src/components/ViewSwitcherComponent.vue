@@ -43,12 +43,7 @@ import * as vue from 'vue';
 
 import { HINT_DELAY } from '../common/constants';
 import { hasFocusRing } from '../common/focusRing';
-import {
-  type ViewDescriptor,
-  useViewRegistry,
-  ViewCategory,
-  type ViewCategory as ViewCategoryType
-} from '../common/viewRegistry';
+import { type ViewCategory, type ViewDescriptor, useViewRegistry, VIEW_CATEGORIES } from '../common/viewRegistry';
 
 const props = defineProps<{
   activeViewId: string;
@@ -62,10 +57,10 @@ const viewRegistry = useViewRegistry();
 
 // Compute the list of view categories that have at least one view, along with their corresponding views.
 
-const categoriesWithViews = vue.computed<Array<[ViewCategoryType, ViewDescriptor[]]>>(() => {
-  const res: Array<[ViewCategoryType, ViewDescriptor[]]> = [];
+const categoriesWithViews = vue.computed<Array<[ViewCategory, ViewDescriptor[]]>>(() => {
+  const res: Array<[ViewCategory, ViewDescriptor[]]> = [];
 
-  for (const category of Object.values(ViewCategory)) {
+  for (const category of Object.values(VIEW_CATEGORIES)) {
     const views = viewRegistry.descriptors(category);
 
     if (views.length > 0) {
@@ -259,7 +254,8 @@ const viewIconImageStyle = (url: string): vue.CSSProperties => {
 //       them, so that we don't switch views too quickly when the user scrolls fast (or when a trackpad keeps sending
 //       wheel events after a swipe).
 
-const wheelGestureDelay = 250;
+const WHEEL_GESTURE_DELAY = 250;
+
 let lastWheelTime = 0;
 let lastWheelDirection = 0;
 
@@ -283,7 +279,8 @@ const onWheel = (event: WheelEvent): void => {
   }
 
   const wheelDirection = Math.sign(event.deltaY);
-  const newWheelGesture = event.timeStamp - lastWheelTime > wheelGestureDelay || wheelDirection !== lastWheelDirection;
+  const newWheelGesture =
+    event.timeStamp - lastWheelTime > WHEEL_GESTURE_DELAY || wheelDirection !== lastWheelDirection;
 
   lastWheelTime = event.timeStamp;
   lastWheelDirection = wheelDirection;
@@ -322,7 +319,7 @@ vue.watch(
  * View buttons, which icon uses the colour of their category when hovered or active. Only an active view button has a
  * background tinted with the colour of its category, as well as a marker on the left edge of our nav element.
  * Note: a view button is a plain <button>, so we cannot rely on a global button reset (e.g., when OpenCOR is embedded
- *       in a host app without one), hence we explicitly set its padding, border and background colour.
+ *       in a host app without one), hence we explicitly set its padding, border, and background colour.
  */
 
 .view-icon {

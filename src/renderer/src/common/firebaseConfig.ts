@@ -1,3 +1,10 @@
+const FIREBASE_ENV_VAR_MAP = {
+  apiKey: 'VITE_FIREBASE_API_KEY',
+  messagingSenderId: 'VITE_FIREBASE_MESSAGING_SENDER_ID',
+  appId: 'VITE_FIREBASE_APP_ID',
+  measurementId: 'VITE_FIREBASE_MEASUREMENT_ID'
+} as const;
+
 const importMetaEnv = (import.meta as unknown as { env: Record<string, string | undefined> }).env;
 const firebaseConfig = {
   apiKey: importMetaEnv.VITE_FIREBASE_API_KEY,
@@ -9,19 +16,12 @@ const firebaseConfig = {
   measurementId: importMetaEnv.VITE_FIREBASE_MEASUREMENT_ID
 };
 
-const firebaseEnvVarMap = {
-  apiKey: 'VITE_FIREBASE_API_KEY',
-  messagingSenderId: 'VITE_FIREBASE_MESSAGING_SENDER_ID',
-  appId: 'VITE_FIREBASE_APP_ID',
-  measurementId: 'VITE_FIREBASE_MEASUREMENT_ID'
-} as const;
-
 export const missingFirebaseKeys = (): string[] => {
   const missingFirebaseKey = (firebaseValue: unknown): boolean => {
     return !firebaseValue;
   };
 
-  return (Object.entries(firebaseEnvVarMap) as Array<[keyof typeof firebaseEnvVarMap, string]>)
+  return (Object.entries(FIREBASE_ENV_VAR_MAP) as Array<[keyof typeof FIREBASE_ENV_VAR_MAP, string]>)
     .filter(([prop]) => missingFirebaseKey((firebaseConfig as Record<string, unknown>)[prop as string]))
     .map(([, envName]) => envName);
 };

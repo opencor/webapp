@@ -49,6 +49,7 @@ body {
   /**
    * Light version of --p-text-color.
    */
+
   background-image: radial-gradient(rgb(51 65 85 / 18%) 1px, transparent 1px);
   background-size: 1.25rem 1.25rem;
   mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
@@ -85,6 +86,7 @@ body {
     /**
      * Dark version of --p-text-color.
      */
+
     background-image: radial-gradient(rgb(255 255 255 / 18%) 1px, transparent 1px);
   }
 

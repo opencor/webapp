@@ -11,6 +11,7 @@ export interface OpenCORChangelogChange {
   type: OpenCORChangelogChangeType;
   // Note: a description may use a small subset of Markdown, i.e. `code`, **bold**, and *italic* (which cannot be
   //       nested).
+
   description: string;
 }
 

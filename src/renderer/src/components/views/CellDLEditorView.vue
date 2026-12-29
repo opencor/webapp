@@ -81,9 +81,6 @@ import { toastIssueDetail, useOpenCORToast } from '../OpenCORToast';
 
 import './toolbar-based-view.css';
 
-const EXPORT_KIND_DOWNLOAD = 'download';
-const EXPORT_KIND_SIMULATE = 'simulate';
-
 const props = defineProps<{
   file: locApi.File;
   isActiveFile: boolean;
@@ -92,6 +89,9 @@ const props = defineProps<{
 const emit = defineEmits<{
   openFile: [fileFilePathOrFileContents: string];
 }>();
+
+const EXPORT_KIND_DOWNLOAD = 'download';
+const EXPORT_KIND_SIMULATE = 'simulate';
 
 // Current limitations of the CellDL Editor view.
 

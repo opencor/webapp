@@ -71,8 +71,9 @@ const zipDataFromDataUrl = (dataUrl: string | Uint8Array | File, mimeType: strin
 export const zipCellmlDataUrl = async (dataUrl: string | Uint8Array | File): Promise<DataUriInfo> => {
   // Try to retrieve a CellML file from the given data URL.
 
-  const mimeType = 'application/x.vnd.zip-cellml+zip';
-  const zipDataUrl = zipDataFromDataUrl(dataUrl, mimeType);
+  const MIME_TYPE = 'application/x.vnd.zip-cellml+zip';
+
+  const zipDataUrl = zipDataFromDataUrl(dataUrl, MIME_TYPE);
 
   if (zipDataUrl.res) {
     if (!zipDataUrl.data) {
@@ -92,7 +93,7 @@ export const zipCellmlDataUrl = async (dataUrl: string | Uint8Array | File): Pro
       if (fileNames.length !== 1) {
         return {
           res: true,
-          error: `The data URL of MIME type ${mimeType} does not contain exactly one (CellML) file.`
+          error: `The data URL of MIME type ${MIME_TYPE} does not contain exactly one (CellML) file.`
         };
       }
 
@@ -104,7 +105,7 @@ export const zipCellmlDataUrl = async (dataUrl: string | Uint8Array | File): Pro
       if (!file || file.dir) {
         return {
           res: true,
-          error: `The data URL of MIME type ${mimeType} does not contain a valid file.`
+          error: `The data URL of MIME type ${MIME_TYPE} does not contain a valid file.`
         };
       }
 
@@ -118,7 +119,7 @@ export const zipCellmlDataUrl = async (dataUrl: string | Uint8Array | File): Pro
     } catch (error: unknown) {
       return {
         res: true,
-        error: `The data URL of MIME type ${mimeType} contains an invalid ZIP file (${common.formatMessage(common.formatError(error), false)}).`
+        error: `The data URL of MIME type ${MIME_TYPE} contains an invalid ZIP file (${common.formatMessage(common.formatError(error), false)}).`
       };
     }
   }
@@ -133,8 +134,9 @@ export const zipCellmlDataUrl = async (dataUrl: string | Uint8Array | File): Pro
 export const omexDataUrl = (dataUrl: string | Uint8Array | File): DataUriInfo => {
   // Try to retrieve an OMEX file from the given data URL.
 
-  const mimeType = 'application/zip';
-  const zipDataUrl = zipDataFromDataUrl(dataUrl, mimeType);
+  const MIME_TYPE = 'application/zip';
+
+  const zipDataUrl = zipDataFromDataUrl(dataUrl, MIME_TYPE);
 
   if (zipDataUrl.res) {
     if (!zipDataUrl.data) {
@@ -360,7 +362,7 @@ export interface SimulationDataInfo {
 
 // A sentinel value to represent the absence of simulation data information.
 
-export const NoSimulationDataInfo: SimulationDataInfo = {
+export const NO_SIMULATION_DATA_INFO: SimulationDataInfo = {
   type: SimulationDataInfoType.UNKNOWN,
   index: -1
 };
@@ -368,7 +370,7 @@ export const NoSimulationDataInfo: SimulationDataInfo = {
 // A method to check whether the given simulation data information is the sentinel value.
 
 export const isNoSimulationDataInfo = (info: SimulationDataInfo): boolean => {
-  return info === NoSimulationDataInfo;
+  return info === NO_SIMULATION_DATA_INFO;
 };
 
 // A method to retrieve the simulation data information of all the simulation data of an instance task, indexed by name.
@@ -435,7 +437,7 @@ export const simulationDataInfoLookup = (): ((
   return (instanceTask: locApi.SedInstanceTask, name: string): SimulationDataInfo => {
     cache ??= simulationDataInfos(instanceTask);
 
-    return cache.get(name) ?? NoSimulationDataInfo;
+    return cache.get(name) ?? NO_SIMULATION_DATA_INFO;
   };
 };
 

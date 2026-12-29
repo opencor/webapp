@@ -7,7 +7,7 @@
         <img class="logo shrink-0" src="../../assets/logo.svg" alt="" />
         <div class="min-w-0">
           <div class="app-name">OpenCOR</div>
-          <div class="app-copyright">Copyright © {{ COPYRIGHT }}</div>
+          <div class="app-copyright">Copyright © {{ copyright }}</div>
           <p class="description">
             <a href="https://opencor.ws/" target="_blank" rel="noopener">OpenCOR</a> is a frontend to
             <a href="https://opencor.ws/libopencor/" target="_blank" rel="noopener">libOpenCOR</a>, a library that can be
@@ -82,7 +82,7 @@
 import * as vue from 'vue';
 
 import * as common from '../../common/common';
-import { COPYRIGHT } from '../../common/constants';
+import { copyright } from '../../common/constants';
 import { electronApi } from '../../common/electronApi';
 import { currentVersion } from '../../common/version';
 import * as vueCommon from '../../common/vueCommon';
@@ -343,7 +343,7 @@ const browserDescription = (): string => {
   }
 
   if (!name) {
-    const browsers: [string, RegExp][] = [
+    const BROWSERS: [string, RegExp][] = [
       ['Edge', /Edg(?:e|A|iOS)?\/(\d+)/],
       ['Opera', /OPR\/(\d+)/],
       ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/],
@@ -351,7 +351,7 @@ const browserDescription = (): string => {
       ['Safari', /Version\/(\d+(?:\.\d+)?).*Safari/]
     ];
 
-    for (const [browserName, browserRegExp] of browsers) {
+    for (const [browserName, browserRegExp] of BROWSERS) {
       const match = userAgent.match(browserRegExp);
 
       if (match) {

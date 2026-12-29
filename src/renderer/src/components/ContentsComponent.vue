@@ -33,6 +33,7 @@
             close button of a file tab is not in the tab sequence (it would otherwise be one extra tab stop for each
             file tab and, as the content of a tab, it isn't exposed to assistive technologies anyway).
       -->
+
       <div ref="fileTabBarRef" class="file-tab-bar flex overflow-x-auto"
         :class="{ 'file-tab-bar-switching': fileTabBarSwitching }"
         role="tablist"
@@ -77,6 +78,7 @@
                   accessible name says which file it closes, so that the close buttons of our file tabs can be told
                   apart (e.g., by a screen reader).
             -->
+
             <button class="file-tab-close-button pi pi-times"
               type="button"
               tabindex="-1"
@@ -150,7 +152,7 @@ import { electronApi } from '../common/electronApi';
 import { hasFocusRing } from '../common/focusRing';
 import { vHint } from '../common/hint';
 import * as locCommon from '../common/locCommon';
-import { type FileEditor, useViewRegistry, ViewCategory } from '../common/viewRegistry';
+import { type FileEditor, useViewRegistry, VIEW_CATEGORIES } from '../common/viewRegistry';
 import * as vueCommon from '../common/vueCommon';
 import * as webAppFolders from '../common/webAppFolders';
 import * as locApi from '../libopencor/locApi';
@@ -200,6 +202,7 @@ const simulationExperimentInteractiveViewRef = vue.ref<InstanceType<typeof Simul
 const fileTabs = vue.ref<FileTab[]>([]) as vue.Ref<FileTab[]>;
 // Note: we cast our ref since Vue's ref type would otherwise unwrap our file tabs' locApi.File instances, which would
 //       lose their private members and therefore not be considered locApi.File instances anymore.
+
 const fileTabRefs: Record<string, HTMLElement | null> = {};
 const activeFile = vue.ref<string>('');
 
@@ -282,7 +285,7 @@ const view = (fileTab: FileTab): View => {
       props: {
         viewName: viewDescriptor.label,
         viewCategory: viewDescriptor.category,
-        supportingViews: Object.values(ViewCategory)
+        supportingViews: Object.values(VIEW_CATEGORIES)
           .flatMap((viewCategory) => viewRegistry.descriptors(viewCategory))
           .filter((descriptor) => viewRegistry.isApplicable(descriptor, fileTab.file)),
         onSelectView: (viewId: string) => {
@@ -1747,9 +1750,9 @@ const onDragOver = (event: DragEvent): void => {
   const fileTabBarRect = fileTabBar?.getBoundingClientRect();
 
   if (fileTabBarRect) {
-    const tolerance = 4;
+    const TOLERANCE = 4;
 
-    if (event.clientY < fileTabBarRect.top - tolerance || event.clientY > fileTabBarRect.bottom + tolerance) {
+    if (event.clientY < fileTabBarRect.top - TOLERANCE || event.clientY > fileTabBarRect.bottom + TOLERANCE) {
       dragState.value = {
         ...dragState.value,
         dropPosition: null,
@@ -2351,7 +2354,7 @@ if (common.isDocumentTitleOwned() && !simulationOnly.value) {
 
 /**
  * The close button of a file tab, which is a plain <button>, so we cannot rely on a global button reset (e.g., when
- * OpenCOR is embedded in a host app without one), hence we explicitly set its padding, border and background colour.
+ * OpenCOR is embedded in a host app without one), hence we explicitly set its padding, border, and background colour.
  */
 
 .file-tab-close-button {

@@ -4,6 +4,7 @@
     Note: a property editor is shown in the side panel of a simulation experiment view, so it uses the styles of the
           sections and fields of that side panel (see simulation-experiment-view.css).
     -->
+
     <h3 class="opencor-section-title opencor-section-title-small">{{ name }}</h3>
     <div class="side-panel-fields">
       <InputScientificNumberWidget v-for="(property, index) in properties" :key="property.property"
