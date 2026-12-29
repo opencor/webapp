@@ -177,34 +177,48 @@ const cppCommentRanges = (code: string): [start: number, end: number][] =>
     .filter((match: RegExpExecArray) => /^\/[/*]/.test(match[0]))
     .map((match: RegExpExecArray) => [match.index, match.index + match[0].length]);
 
+// The regular expression to use to find the comments of the given file, which has `#` comments.
+// Note #1: except for a file that can only have a comment on a line of its own, we also match strings (which may span
+//          several lines), so that we do not take for a comment something that they contain.
+// Note #2: in a YAML file, a `#` only starts a comment if it is at the start of a line or follows a space (e.g., not in
+//          a URL), and a quote that follows a letter or a digit (e.g., an apostrophe) doesn't start a string.
+// Note #3: in a CMake file, only double quotes and brackets (e.g., `[[...]]` and `[=[...]=]`) delimit a string, a `#`
+//          that is followed by such brackets starts a comment that may span several lines, and a character may be
+//          escaped (e.g., `\#`).
+
+const hashCommentRegex = (file: string): RegExp => {
+  if (OWN_LINE_HASH_COMMENT_FILES.test(file)) {
+    return /(?<=^[ \t]*)#.*$/gm;
+  }
+
+  if (file.endsWith('.yml')) {
+    return /(?<![\w\\])(?:"(?:\\[\s\S]|[^"\\])*"|'[^']*')|(?<=^|\s)#.*$/gm;
+  }
+
+  if (file.endsWith('.toml')) {
+    return /"""(?:\\[\s\S]|[^\\])*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'[^'\n]*'|#.*$/gm;
+  }
+
+  return /\\[\s\S]|"(?:\\[\s\S]|[^"\\])*"|#?\[(=*)\[[\s\S]*?\]\1\]|#.*$/gm;
+};
+
 // The ranges (i.e. start and end positions) of the comments of the given contents of the given file, which has `#`
 // comments.
-// Note #1: some files can only have a comment on a line of its own. In the others, a `#` only starts a comment if it is
-//          at the start of a line or follows a space (e.g., not in a URL).
-// Note #2: we also match strings, so that we do not take for a comment something that they contain. A quote that
-//          follows a letter or a digit (e.g., an apostrophe) doesn't start a string.
 
 const hashCommentRanges = (file: string, contents: string): [start: number, end: number][] =>
-  [
-    ...contents.matchAll(
-      OWN_LINE_HASH_COMMENT_FILES.test(file)
-        ? /(?<=^[ \t]*)#.*$/gm
-        : /(?<![\w\\])(?:"(?:\\.|[^"\\\n])*"|'[^'\n]*')|(?<=^|\s)#.*$/gm
-    )
-  ]
+  [...contents.matchAll(hashCommentRegex(file))]
     .filter((match: RegExpExecArray) => match[0].startsWith('#'))
     .map((match: RegExpExecArray) => [match.index, match.index + match[0].length]);
 
 // The ranges (i.e. start and end positions) of the given contents of the given file where there may be comments whose
 // lines start with a comment marker (i.e. `//`, `*`, or `#`), and of those where there may be HTML comments.
-// Note: undefined means that there may be comments anywhere.
 
 const fileCommentRanges = (
   file: string,
   contents: string
-): { codeRanges: [start: number, end: number][] | undefined; htmlRanges: [start: number, end: number][] } => {
+): { codeRanges: [start: number, end: number][]; htmlRanges: [start: number, end: number][] } => {
   if (HASH_COMMENT_FILES.test(file)) {
-    return { codeRanges: undefined, htmlRanges: [] };
+    return { codeRanges: hashCommentRanges(file, contents), htmlRanges: [] };
   }
 
   if (SCRIPT_FILES.test(file)) {
@@ -257,7 +271,7 @@ const commentRanges = (file: string, contents: string): [start: number, end: num
   const { codeRanges, htmlRanges } = fileCommentRanges(file, contents);
 
   return [
-    ...(codeRanges ?? hashCommentRanges(file, contents)),
+    ...codeRanges,
     ...[...contents.matchAll(/<!--[\s\S]*?-->/g)]
       .map((match: RegExpExecArray): [number, number] => [match.index, match.index + match[0].length])
       .filter(([start]) => htmlRanges.some(([rangeStart, rangeEnd]) => rangeStart <= start && start < rangeEnd))
@@ -323,7 +337,7 @@ const fileComments = (file: string, contents: string): { firstLine: number; line
       return;
     }
 
-    const match = codeRanges === undefined || isIn(codeRanges, position) ? commentLine.exec(line) : null;
+    const match = isIn(codeRanges, position) ? commentLine.exec(line) : null;
 
     if (!match || /^\s*(\/\*|\*\/)/.test(line)) {
       endComment();
