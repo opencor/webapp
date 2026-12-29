@@ -1546,6 +1546,7 @@ interface FileInfo {
   beingOpened?: Promise<void>;
   // Note: if the file is already being opened (i.e. it doesn't have a file tab yet), then a promise that gets resolved
   //       once the file has been opened (or not).
+
   file: locApi.File | null;
   filePath: string;
   canonicalFilePath: string;

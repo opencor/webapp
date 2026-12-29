@@ -3,6 +3,7 @@
   Note: our menubar is never turned into a hamburger menu (which PrimeVue does below its breakpoint), hence our
         breakpoint of 0px.
   -->
+
   <Menubar ref="menuBarRef" :id="props.id" :model="items" breakpoint="0px" :pt="MENUBAR_PT">
     <template #item="{ item, props, root }">
       <a v-bind="props.action">
@@ -272,6 +273,7 @@ const menuItems = vue.computed(() => [
         }
       },
       // Note: without a directory picker, access cannot be granted to a folder (see webAppFolders.ts).
+
       ...(hasDirectoryPicker
         ? [
             {
@@ -367,6 +369,7 @@ const menuItems = vue.computed(() => [
       },
       { separator: true },
       // Note: without a save file picker, saving a file means downloading it, so we only offer to download it.
+
       ...(hasSaveFilePicker
         ? [
             {

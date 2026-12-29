@@ -3,6 +3,7 @@ productName: OpenCOR
 # Only package what is needed at runtime, i.e. our built main, preload, and renderer files (out/), the files used by our
 # splash screen window and for our application icon (src/main/assets/ and our logo), and package.json.
 # Note: our production dependencies get added automatically.
+
 files:
   - out/**
   - src/main/assets/**
@@ -39,6 +40,7 @@ protocols:
 # The files that can be opened with OpenCOR from the file explorer (they get passed to OpenCOR on its command line on
 # Windows and Linux, and through the open-file event on macOS, see src/main/index.ts).
 # Note: this must be in sync with file_handlers in src/renderer/public/manifest.webmanifest.
+
 fileAssociations:
   - ext: cellml
     name: CellML File

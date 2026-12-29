@@ -3,6 +3,7 @@
   Note: our changelog is scrolled with the rest of our contents (rather than on its own), so that we never have nested
         scrollbars (e.g., when OpenCOR is embedded in a short container), hence we limit our height instead.
   -->
+
   <BaseDialog header="Changelog" size="md" class="max-h-[min(90%,40rem)]!">
     <ChangelogComponent v-if="entries.length" class="changelog-list" :entries="entries" />
     <div v-else class="changelog-empty">

@@ -55,6 +55,7 @@ export default vite.defineConfig({
     __CELLDL_RUNTIME_BUNDLED__: JSON.stringify(false),
     // Note: our library doesn't include our CellDL runtime, but we still need to build it to know from where to load it
     //       at runtime (see src/common/celldlRuntime.ts).
+
     __CELLDL_RUNTIME_PATH__: JSON.stringify(await buildCellDLRuntime(path.join(import.meta.dirname, 'public'))),
     __LIBOPENCOR_VERSION__: JSON.stringify(libopencorVersion),
     __OPENCOR_PLOT_VERSION__: JSON.stringify(opencorPlotPackageJson.version),

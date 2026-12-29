@@ -50,6 +50,7 @@ jobs:
         if: ${{ matrix.name != 'Changelog' && matrix.name != 'Code formatting' && matrix.name != 'Linting' && matrix.name != 'Type checking' }}
         # cmake-js, which we use to build libOpenCOR.node, is run using Node.js and requires a recent version of it (see
         # the "engines" field in its package.json), which is not necessarily the version that comes with our runners.
+
         uses: actions/setup-node@v7
         with:
           node-version: 'lts/*'

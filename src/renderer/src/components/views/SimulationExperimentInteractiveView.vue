@@ -9,6 +9,7 @@
             Note: our Stop button is only shown while a slow simulation is running (see slowSimulation), i.e. while our
                   run status is shown as running.
             -->
+
             <ToolbarButtonWidget v-if="slowSimulation" ref="stopButtonRef"
               icon="pi pi-stop-circle"
               accent="danger"
@@ -42,6 +43,7 @@
             which must exist before its contents change for them to get announced and which we also need when our
             toolbar is not shown (i.e. in simulation-only mode).
       -->
+
       <span class="sr-only" role="status">{{ runStatusAnnouncement }}</span>
       <ProgressBar class="run-progress"
         :class="{ 'run-progress-visible': progressShown && progress > 0, 'run-progress-no-toolbar': simulationOnly }"
@@ -60,6 +62,7 @@
               Note: like our toolbar buttons (see ToolbarButtonWidget.vue), this button doesn't get the focus when it is
                     clicked, so that it doesn't look focused once our settings dialog has been closed.
               -->
+
               <Button icon="pi pi-cog" label="Open settings" size="small" @mousedown.prevent @click="settingsVisible = true" />
             </template>
           </div>
@@ -78,6 +81,7 @@
                   narrowLayout), in which case we use a vertical splitter. Our splitter is not remounted when our layout
                   changes, and its panels have the sizes of our current layout (see useSidePanelSplitter()).
             -->
+
             <SplitterPanel :class="narrowLayout ? 'min-h-24' : 'min-w-56'" :size="sidePanelSizes[0]">
               <ScrollPanel class="h-full">
                 <div class="side-panel">
@@ -154,6 +158,7 @@
                         Note: the name of a tracked run can get the keyboard focus, so that its details (i.e. its hint)
                               can also be seen using the keyboard and are read by assistive technologies (see hint.ts).
                         -->
+
                         <div v-hint.html.side="run.isLiveRun ? '' : run.tooltip"
                           class="run-name grow min-w-0"
                           :class="{ 'cursor-help': !run.isLiveRun }"
@@ -204,6 +209,7 @@
                        Similarly, they all share whether their legend is shown (see plotsShowLegend), so that hiding the
                        legend of one of them hides those of the others, keeping their plotting areas lined up.
               -->
+
               <div class="flex flex-col grow gap-2 min-h-0 overflow-y-auto" :class="{ 'invisible pointer-events-none': simulationIssues.length }">
                 <GraphPanelWidget
                   v-for="(_plot, index) in actualUiJson.output.plots"
@@ -222,6 +228,7 @@
               Note: in simulation-only mode, we have no toolbar, so our Stop button is shown above our plots instead
                     (see the Stop button in our toolbar).
               -->
+
               <ToolbarButtonWidget v-if="simulationOnly && slowSimulation" ref="stopButtonRef"
                 class="floating-stop-button"
                 icon="pi pi-stop-circle"
@@ -344,6 +351,7 @@ const fileTabElement = vue.shallowRef<HTMLElement | null>(null);
 //       other dialogs, it covers the whole of OpenCOR, including our main menu and file tabs. It still gets our styles
 //       since it is given our simulation-experiment-view class, and it is still centred over our file tab, i.e. the
 //       element in which we are laid out (our nearest positioned ancestor).
+
 const rootRef = vue.shallowRef<HTMLElement | null>(null);
 const settingsVisible = vue.ref<boolean>(false);
 const document = props.file.document();
@@ -467,9 +475,11 @@ let instanceIsPristine = true;
 // Note: whether our instance has never been run. If so, and if it was built with the same model changes as those wanted
 //       by our next simulation run (see instanceModelChangesKey), then that run can use it as is rather than build a
 //       new one. In practice, this only applies to our first simulation run.
+
 let simulationDataAvailable = false;
 // Note: whether our instance task holds the data of a simulation run that has successfully completed (see
 //       runSimulation() and simulationData()).
+
 const issues = documentIssues.length > 0 ? documentIssues : (instance?.issues() ?? []);
 let instanceTask = issues.length > 0 ? null : (instance?.task(0) ?? null);
 const allModelParameters = vue.ref<string[]>([]);
@@ -542,6 +552,7 @@ const isSimulating = vue.ref<boolean>(false);
 // Note: whether a simulation is running, including in between the simulation runs of an input simulation update (see
 //       updateSimulation()). It is used, among other things, to prevent the current run from being tracked while a
 //       simulation is running (see onTrackRun()).
+
 const liveData = vue.ref<PlotData[]>([]);
 
 // The progress and status of our simulation, which we show in our toolbar, as in the Standard view.

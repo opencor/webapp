@@ -652,6 +652,7 @@
             Note: our popover is modal (as far as PrimeVue is concerned), so our issues get the keyboard focus when they
                   are shown (see the autofocus attribute and onIssuesPopoverHide()).
             -->
+
             <div class="issues-popover-content" tabindex="-1" autofocus>
               <IssuesView :issues="activeIssues" :extraSpace="false" />
             </div>

@@ -33,6 +33,7 @@
             close button of a file tab is not in the tab sequence (it would otherwise be one extra tab stop for each
             file tab and, as the content of a tab, it isn't exposed to assistive technologies anyway).
       -->
+
       <div ref="fileTabBarRef" class="file-tab-bar flex overflow-x-auto"
         :class="{ 'file-tab-bar-switching': fileTabBarSwitching }"
         role="tablist"
@@ -77,6 +78,7 @@
                   accessible name says which file it closes, so that the close buttons of our file tabs can be told
                   apart (e.g., by a screen reader).
             -->
+
             <button class="file-tab-close-button pi pi-times"
               type="button"
               tabindex="-1"
@@ -200,6 +202,7 @@ const simulationExperimentInteractiveViewRef = vue.ref<InstanceType<typeof Simul
 const fileTabs = vue.ref<FileTab[]>([]) as vue.Ref<FileTab[]>;
 // Note: we cast our ref since Vue's ref type would otherwise unwrap our file tabs' locApi.File instances, which would
 //       lose their private members and therefore not be considered locApi.File instances anymore.
+
 const fileTabRefs: Record<string, HTMLElement | null> = {};
 const activeFile = vue.ref<string>('');
 

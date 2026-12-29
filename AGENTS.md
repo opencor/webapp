@@ -126,6 +126,6 @@ Some of the existing code does not follow all of these conventions. Follow them 
 ## Comments
 
 - Fill comments to as close to 120 columns as possible, without going over.
-- Leave an empty line between a comment and the code to which it applies. This does not apply to a comment at the end of a line of code.
+- Leave an empty line between a comment and the code to which it applies. This does not apply to a comment at the end of a line of code. Nor does it apply to a directive for a tool (e.g., `biome-ignore` or `@ts-expect-error`) or to some code that has been commented out.
 - Use `Note:` for a single note, and `Note #1:`, `Note #2:`, etc. when there is more than one. Align continuation lines under the text that follows the label.
 - Do not reflow preformatted comments, such as tables or equation layouts.

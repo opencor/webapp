@@ -11,6 +11,7 @@
            --opencor-focus-ring-extent in app.css).
   Note #4: we handle Escape ourselves (see onDocumentKeyDown() below).
   -->
+
   <Dialog ref="dialogRef" :modal="true" appendTo="self" :closeOnEscape="false"
     :style="{ width: DIALOG_WIDTHS[size], maxWidth: 'calc(100% - 2rem)' }"
     :pt:mask:style="{

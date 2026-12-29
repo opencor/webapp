@@ -27,6 +27,7 @@
               Note: the remove button of a recent file has an accessible name that says which recent file it removes, so
                     that the remove buttons of our recent files can be told apart (e.g., by a screen reader).
               -->
+
               <div v-for="recentFile in recentFiles" :key="recentFile.path" class="recent-file-row">
                 <button class="recent-file"
                   type="button"

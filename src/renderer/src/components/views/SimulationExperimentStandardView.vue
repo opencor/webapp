@@ -9,6 +9,7 @@
                 rather than having them overflow (and be cut off). In that case, the separator before our delay is
                 hidden if our delay has been wrapped (see delayWrapped).
           -->
+
           <div ref="toolbarStartRef" class="flex flex-wrap gap-1">
             <ToolbarButtonWidget ref="runPauseButtonRef"
               :icon="simulationStatus !== locSedApi.SedInstanceStatus.RUNNING ? 'pi pi-play-circle' : 'pi pi-pause-circle'"
@@ -56,6 +57,7 @@
                   That live region doesn't include the progress of a running simulation since it would otherwise get
                   announced every time it changes (our progress bar already exposes it).
             -->
+
             <span v-if="runStatus" class="run-status" :class="`run-status-${runStatus.type}`" aria-hidden="true">
               <i :class="runStatus.icon"></i>
               <span>{{ runStatus.label }}</span>
@@ -68,6 +70,7 @@
           Note: our placeholder buttons are not needed when we use a narrow layout, in which case they would only take
                 some room (or even a line of their own, if our toolbar's contents were to be wrapped).
           -->
+
           <div class="flex gap-1 invisible" :class="{ hidden: narrowLayout }">
             <ToolbarButtonWidget icon="pi pi-download" />
             <ToolbarButtonWidget icon="pi pi-cog" />
@@ -83,6 +86,7 @@
                   we use a vertical splitter. Our splitter is not remounted when our layout changes, and its panels have
                   the sizes of our current layout (see useSidePanelSplitter()).
             -->
+
             <Splitter :layout="narrowLayout ? 'vertical' : 'horizontal'" @resizeend="onSidePanelResizeEnd">
               <SplitterPanel :class="narrowLayout ? 'min-h-24' : 'min-w-56'" :size="sidePanelSizes[0]">
                 <ScrollPanel class="h-full">
@@ -140,6 +144,7 @@
                       of our plot (as in the Interactive view), until our next run or until our simulation data gets
                       cleared (see runIssuesShown).
                 -->
+
                 <IssuesView v-if="runIssuesShown" class="absolute inset-0 m-4" :issues="runIssues" />
               </SplitterPanel>
             </Splitter>
