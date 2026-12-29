@@ -10,7 +10,7 @@
 //     - a constant is named in UPPER_SNAKE_CASE;
 //     - within a group of declarations, constants come first (unless they depend on another variable of their group);
 //     - within a group of declarations, an empty line separates our constants from our other variables;
-//     - an empty line separates a group of declarations from the code that follows it; and
+//     - an empty line separates a group of declarations from the code (and its comment, if any) that follows it; and
 //     - in a Vue component, models, props, and emits come before any constant or variable.
 // Note #1: we use the compiler API of TypeScript 6 (see the typescript-6 package alias in package.json), since that of
 //          TypeScript 7 is not available from JavaScript.
@@ -865,6 +865,26 @@ const checkConstantsAndVariables = (file: string, code: string, lineOffset: numb
     );
   };
 
+  // Whether the given statement has a comment that starts on the line that follows the given line.
+  // Note: a note is about what precedes it, so it doesn't count as a comment of the given statement. The same goes for a
+  //       directive for a tool and for some code that has been commented out (see checkCommentSpacing()).
+
+  const hasCommentRightAfter = (line: number, statement: ts.Statement): boolean => {
+    const range = ts.getLeadingCommentRanges(code, statement.getFullStart())?.[0];
+
+    if (!range || lineOf(range.pos) !== line + 1) {
+      return false;
+    }
+
+    const comment = code.slice(range.pos, range.end);
+
+    return (
+      !DIRECTIVE.test(comment) &&
+      !COMMENTED_OUT_CODE.test(comment) &&
+      !NOTE_LABEL.test(comment.replace(/^(\/\/|\/\*[\s*]*)/, ''))
+    );
+  };
+
   // Check the given statements, given the constants and the (other) variables of the outer scopes.
   // Note: we keep track of variables so that one that is named in UPPER_SNAKE_CASE (e.g., `let COUNT = 0`) is not taken
   //       for a constant.
@@ -1023,7 +1043,8 @@ const checkConstantsAndVariables = (file: string, code: string, lineOffset: numb
         nextStatement &&
         isDeclaration(statement) &&
         !isDeclaration(nextStatement) &&
-        !hasEmptyLineBetween(lineOf(statement.getEnd()), lineOf(nextStatement.getStart()))
+        (!hasEmptyLineBetween(lineOf(statement.getEnd()), lineOf(nextStatement.getStart())) ||
+          hasCommentRightAfter(lineOf(statement.getEnd()), nextStatement))
       ) {
         report(nextStatement, 'no empty line between some declarations and the code that follows them.');
       }
