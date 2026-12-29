@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.20261229.0",
+    "changes": [
+      {
+        "type": "improved",
+        "description": "Plots are now drawn faster and use less memory."
+      },
+      {
+        "type": "improved",
+        "description": "Upgraded libOpenCOR to version 2.20261229.0."
+      }
+    ]
+  },
+  {
     "version": "1.20261214.3",
     "changes": [
       {
