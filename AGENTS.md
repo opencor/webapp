@@ -48,7 +48,7 @@ cd src/renderer && bun install && bun build:lib
 Whenever a change affects how something looks, take screenshots of it before and after the change, without waiting to be asked. Likewise, whenever asked for screenshots:
 
 - Take them by driving the installed Google Chrome (`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`) headless, against OpenCOR's Web app served locally. Do not add a dependency to our `package.json` files for this.
-- Save them in `screenshots/<name>/` (e.g., `screenshots/finding1/before.png` and `screenshots/finding1/after.png`), together with whatever was used to take them. `screenshots/` is only there to check things: it is ignored by Git (see `.gitignore`), so it is never committed. Never keep anything in it that must last.
+- Save them in `screenshots/<name>/` (e.g., `screenshots/finding1/before.png` and `screenshots/finding1/after.png`), together with whatever was used to take them. `screenshots/` is only there to check things: it is ignored by Git (see `.gitignore`), so it is never committed, and `bun clean` removes it, so never keep anything in it that must last.
 - Give them as links using plain absolute paths (e.g., `/Users/.../screenshots/finding1/before.png`), and never open them.
 
 # Before calling something done
@@ -97,6 +97,7 @@ When adding to or changing the API of our component (i.e. its props, events, and
 - Each change has a `type` (`added`, `removed`, `improved`, or `fixed`, in that order) and a `description`, which can only use `` `code` ``, `**bold**`, and `*italic*`, without nesting them.
 - Describe what changes for our users, in one sentence and in their terms, not how it was done. Leave out what they cannot notice (e.g., refactoring) and what was both introduced and fixed in the branch.
 - Mention an upgrade of libOpenCOR (e.g., `Upgraded libOpenCOR to version X.YYYYMMDD.Z.`).
+- If all of this leaves nothing to mention, then, since an entry cannot be empty, give it a generic change that matches what was done: `improved` with `Some internal improvements, with no visible changes.` and/or `fixed` with `Some internal fixes, with no visible changes.`. Remove any generic change if the entry later gets one that our users can notice.
 - Run `bun changelog:check`.
 
 # Code conventions
