@@ -402,6 +402,7 @@ electron.app
     // in full-screen mode).
 
     const MIN_VISIBLE_SIZE = 100;
+
     const state: ElectronConfState = electronConf.get('app.state');
     const stateIsVisible = electron.screen.getAllDisplays().some(({ workArea }) => {
       const visibleWidth = Math.min(state.x + state.width, workArea.x + workArea.width) - Math.max(state.x, workArea.x);

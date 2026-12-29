@@ -43,6 +43,8 @@ interface ContextMenuItemPtOptions {
   };
 }
 
+const CONTEXT_MENU_SHOW_EVENT = 'opencor-context-menu-show';
+
 // The items that have room for a check mark, i.e. the items of a menu (or submenu) that has a checked item.
 
 const itemsWithCheckColumn = vue.computed<WeakSet<MenuItem>>(() => {
@@ -92,8 +94,6 @@ const CONTEXT_MENU_PT = {
         };
   }
 };
-
-const CONTEXT_MENU_SHOW_EVENT = 'opencor-context-menu-show';
 
 const contextMenuId = Symbol('ContextMenuWidget');
 const contextMenuRef = vue.ref<InstanceType<typeof ContextMenu> | null>(null);

@@ -296,8 +296,9 @@ const onPaste = (event: ClipboardEvent) => {
   // Note: the pattern used in the keyfilter is suitable for validating a scientific number when typing it in, but here
   //       we want to extract a matching substring from arbitrary pasted text, so we use a slightly different pattern.
 
-  const scientificNumberPattern = /[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/;
-  let match = pastedValue.match(scientificNumberPattern);
+  const SCIENTIFIC_NUMBER_PATTERN = /[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?/;
+
+  let match = pastedValue.match(SCIENTIFIC_NUMBER_PATTERN);
   let toInsert: string | null = match?.[0] ?? null;
 
   if (!toInsert) {
@@ -307,7 +308,7 @@ const onPaste = (event: ClipboardEvent) => {
       return;
     }
 
-    match = sanitisedValue.match(scientificNumberPattern);
+    match = sanitisedValue.match(SCIENTIFIC_NUMBER_PATTERN);
 
     if (!match?.[0]) {
       return;

@@ -161,9 +161,10 @@ const recentFileLabel = (filePath: string): string => {
     return filePath;
   }
 
+  const MAX_END_LENGTH = MAX_RECENT_FILE_LABEL_LENGTH - MIN_RECENT_FILE_LABEL_START_LENGTH - 1;
+
   const fileNameIndex = Math.max(filePath.lastIndexOf('/'), filePath.lastIndexOf('\\'));
-  const maxEndLength = MAX_RECENT_FILE_LABEL_LENGTH - MIN_RECENT_FILE_LABEL_START_LENGTH - 1;
-  const endLength = fileNameIndex >= 0 ? Math.min(filePath.length - fileNameIndex, maxEndLength) : maxEndLength;
+  const endLength = fileNameIndex >= 0 ? Math.min(filePath.length - fileNameIndex, MAX_END_LENGTH) : MAX_END_LENGTH;
   const startLength = MAX_RECENT_FILE_LABEL_LENGTH - endLength - 1;
 
   return `${filePath.slice(0, startLength)}…${filePath.slice(-endLength)}`;

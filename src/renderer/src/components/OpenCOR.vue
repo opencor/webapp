@@ -1160,9 +1160,9 @@ if (!electronApi) {
 // Note #7: our main menu handles Escape itself, so that it can return the keyboard focus to where it was before it got
 //          it using its keyboard shortcut (see MainMenu.vue).
 
-const focusRingHidden = vue.ref<boolean>(false);
-
 const MODIFIER_KEYS = ['Alt', 'AltGraph', 'Control', 'Meta', 'Shift'];
+
+const focusRingHidden = vue.ref<boolean>(false);
 
 const onEscapeKeyDown = (event: KeyboardEvent): void => {
   // Cancel the loading of remote models or external data, if any, as if their Cancel button had been pressed (see our

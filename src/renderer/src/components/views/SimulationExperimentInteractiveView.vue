@@ -434,6 +434,7 @@ const uiJsonStructureRepaired = vue.ref<boolean>(uiJsonWithExpectedStructure?.re
 //       those model changes (any issue with our UI JSON will be reported once it has been validated).
 
 const NO_MODEL_CHANGES_KEY = JSON.stringify([]);
+
 let instanceModelChangesKey = NO_MODEL_CHANGES_KEY;
 
 if (model && uiJsonWithExpectedStructure) {
@@ -3283,8 +3284,9 @@ const allSimulationInputsAtDefaultValues = vue.computed<boolean>(() => {
 //          handle of the slider of a scalar input). We do this using the DOM since the order of our input widgets in
 //          inputWidgetsRef is not guaranteed to be the order in which they are shown.
 
-const simulationInputsRef = vue.useTemplateRef<HTMLElement>('simulationInputsRef');
 const TABBABLE_ELEMENTS = 'input:not([type="hidden"], [tabindex="-1"]), [tabindex]:not([tabindex="-1"])';
+
+const simulationInputsRef = vue.useTemplateRef<HTMLElement>('simulationInputsRef');
 
 const keepFocusAfterInputsReset = async (resetButton: Element): Promise<void> => {
   await vue.nextTick();

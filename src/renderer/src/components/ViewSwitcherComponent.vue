@@ -259,7 +259,8 @@ const viewIconImageStyle = (url: string): vue.CSSProperties => {
 //       them, so that we don't switch views too quickly when the user scrolls fast (or when a trackpad keeps sending
 //       wheel events after a swipe).
 
-const wheelGestureDelay = 250;
+const WHEEL_GESTURE_DELAY = 250;
+
 let lastWheelTime = 0;
 let lastWheelDirection = 0;
 
@@ -283,7 +284,8 @@ const onWheel = (event: WheelEvent): void => {
   }
 
   const wheelDirection = Math.sign(event.deltaY);
-  const newWheelGesture = event.timeStamp - lastWheelTime > wheelGestureDelay || wheelDirection !== lastWheelDirection;
+  const newWheelGesture =
+    event.timeStamp - lastWheelTime > WHEEL_GESTURE_DELAY || wheelDirection !== lastWheelDirection;
 
   lastWheelTime = event.timeStamp;
   lastWheelDirection = wheelDirection;

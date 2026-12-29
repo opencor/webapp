@@ -31,10 +31,11 @@ const initialisedConverter = (progress: (percent: number) => void = () => {}): P
 
     // Load libCellML and Oxigraph, and then set up the BG-RDF framework, reporting our progress as we go.
 
-    const nbOfSteps = 3;
+    const NB_OF_STEPS = 3;
+
     let crtStep = 0;
     const step = (): void => {
-      progress(Math.floor((100 * ++crtStep) / nbOfSteps));
+      progress(Math.floor((100 * ++crtStep) / NB_OF_STEPS));
     };
 
     const [bg2cellmlModule, libcellml, oxigraph] = await Promise.all([

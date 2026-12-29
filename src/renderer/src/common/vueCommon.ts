@@ -67,7 +67,8 @@ export const useSidePanelSplitter = (
 const SPLITTER_GRIPS_LIFE = 2000;
 
 export const useSplitterGrips = (elementRef: vue.Ref<HTMLElement | null>): void => {
-  const visibleClass = 'splitter-grips-visible';
+  const VISIBLE_CLASS = 'splitter-grips-visible';
+
   let lastMoveTime = 0;
   let timer: number | undefined;
 
@@ -76,7 +77,7 @@ export const useSplitterGrips = (elementRef: vue.Ref<HTMLElement | null>): void 
 
     timer = undefined;
 
-    elementRef.value?.classList.remove(visibleClass);
+    elementRef.value?.classList.remove(VISIBLE_CLASS);
   };
 
   const checkGrips = (): void => {
@@ -93,7 +94,7 @@ export const useSplitterGrips = (elementRef: vue.Ref<HTMLElement | null>): void 
     lastMoveTime = performance.now();
 
     if (timer === undefined) {
-      elementRef.value?.classList.add(visibleClass);
+      elementRef.value?.classList.add(VISIBLE_CLASS);
 
       timer = window.setTimeout(checkGrips, SPLITTER_GRIPS_LIFE);
     }
@@ -348,15 +349,16 @@ const overlayContainer = (opencor: Element, containerClass: string): OverlayCont
 // `.opencor`'s CSS properties through the DOM tree.
 
 export const useAppendTarget = (ancestorRef: vue.Ref<HTMLElement | null>) => {
+  const CONTAINER_CLASS = 'opencor-overlay-container';
+
   const appendTarget = vue.shallowRef<HTMLElement | undefined>(undefined);
-  const containerClass = 'opencor-overlay-container';
   let usedOverlayContainer: OverlayContainer | null = null;
 
   vue.onMounted(() => {
     const opencor = ancestorRef.value?.closest('.opencor');
 
     if (opencor) {
-      usedOverlayContainer = overlayContainer(opencor, containerClass);
+      usedOverlayContainer = overlayContainer(opencor, CONTAINER_CLASS);
 
       ++usedOverlayContainer.users;
 

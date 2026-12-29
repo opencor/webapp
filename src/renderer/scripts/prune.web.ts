@@ -53,9 +53,10 @@ if (!remotePath || !remoteHost || !remoteUser || !sshPrivateKey) {
 // Retrieve the assets of our current deployment.
 // Note: only our hashed assets can be pruned, so that we never touch anything else (e.g., version.json).
 
-const distPath = 'src/renderer/dist';
+const DIST_PATH = 'src/renderer/dist';
+
 const localAssets = new Set(
-  fs.readdirSync(path.join(distPath, 'assets')).filter((fileName) => HASHED_ASSET_REGEX.test(fileName))
+  fs.readdirSync(path.join(DIST_PATH, 'assets')).filter((fileName) => HASHED_ASSET_REGEX.test(fileName))
 );
 
 if (localAssets.size === 0) {
@@ -138,7 +139,7 @@ try {
   // Make sure that our current deployment is the one that is deployed. Otherwise, we would consider the assets of the
   // deployed version of our Web app as not being used anymore.
 
-  if (!fs.readFileSync(remoteIndexHtmlFile).equals(fs.readFileSync(path.join(distPath, 'index.html')))) {
+  if (!fs.readFileSync(remoteIndexHtmlFile).equals(fs.readFileSync(path.join(DIST_PATH, 'index.html')))) {
     throw new Error('The deployed index.html is not the one of our current deployment.');
   }
 

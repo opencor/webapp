@@ -38,7 +38,6 @@ export const startRendererServer = async (preferredPort: number = 0): Promise<st
   // Create and start our HTTP server.
   // Note: we only support the MIME types that are needed by our renderer (check the files in out/renderer).
 
-  const rendererDistPath = path.resolve(import.meta.dirname, '../../out/renderer');
   const MIME_TYPES: Record<string, string> = {
     '.css': 'text/css',
     '.eot': 'application/vnd.ms-fontobject',
@@ -50,6 +49,8 @@ export const startRendererServer = async (preferredPort: number = 0): Promise<st
     '.woff': 'font/woff',
     '.woff2': 'font/woff2'
   };
+
+  const rendererDistPath = path.resolve(import.meta.dirname, '../../out/renderer');
 
   const notFound = (response: http.ServerResponse): void => {
     response.writeHead(404, { 'Content-Type': 'text/plain; charset=UTF-8' });

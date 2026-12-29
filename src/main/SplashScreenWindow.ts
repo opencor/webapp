@@ -15,20 +15,21 @@ export class SplashScreenWindow extends ApplicationWindow {
     //       and Windows 11, but not on Linux. That said, on Linux, a transparent window requires a compositing window
     //       manager, without which the corners of our splash screen would be black rather than transparent.
 
-    const width = 360;
-    const height = 300;
+    const WIDTH = 360;
+    const HEIGHT = 300;
+
     const state: ElectronConfState = electronConf.get('app.state');
 
     super(
       {
-        x: state.x + ((state.width - width) >> 1),
-        y: state.y + ((state.height - height) >> 1),
-        width: width,
-        height: height,
-        minWidth: width,
-        minHeight: height,
-        maxWidth: width,
-        maxHeight: height,
+        x: state.x + ((state.width - WIDTH) >> 1),
+        y: state.y + ((state.height - HEIGHT) >> 1),
+        width: WIDTH,
+        height: HEIGHT,
+        minWidth: WIDTH,
+        minHeight: HEIGHT,
+        maxWidth: WIDTH,
+        maxHeight: HEIGHT,
         frame: false,
         transparent: true,
         hasShadow: false,

@@ -1750,9 +1750,9 @@ const onDragOver = (event: DragEvent): void => {
   const fileTabBarRect = fileTabBar?.getBoundingClientRect();
 
   if (fileTabBarRect) {
-    const tolerance = 4;
+    const TOLERANCE = 4;
 
-    if (event.clientY < fileTabBarRect.top - tolerance || event.clientY > fileTabBarRect.bottom + tolerance) {
+    if (event.clientY < fileTabBarRect.top - TOLERANCE || event.clientY > fileTabBarRect.bottom + TOLERANCE) {
       dragState.value = {
         ...dragState.value,
         dropPosition: null,
