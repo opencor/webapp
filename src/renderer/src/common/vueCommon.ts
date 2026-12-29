@@ -477,7 +477,7 @@ export const useCopyToClipboard = () => {
 //       would go through Vue's reactivity for each of them), sort them using a collator (which is faster than
 //       String.prototype.localeCompare() for a large number of comparisons), and then update our reactive array once.
 
-const parametersCollator = new Intl.Collator();
+const PARAMETERS_COLLATOR = new Intl.Collator();
 
 export const populateParameters = (
   parameters: vue.Ref<string[]>,
@@ -526,7 +526,7 @@ export const populateParameters = (
 
   // Sort the parameters alphabetically.
 
-  res.sort(parametersCollator.compare);
+  res.sort(PARAMETERS_COLLATOR.compare);
 
   parameters.value = res;
 };

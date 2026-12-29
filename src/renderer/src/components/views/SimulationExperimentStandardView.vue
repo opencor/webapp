@@ -627,11 +627,11 @@ if (instanceTask) {
 const simulationDataInfo = locCommon.simulationDataInfoLookup();
 
 const xInfo = vue.computed<locCommon.SimulationDataInfo>(() => {
-  return instanceTask ? simulationDataInfo(instanceTask, xParameter.value) : locCommon.NoSimulationDataInfo;
+  return instanceTask ? simulationDataInfo(instanceTask, xParameter.value) : locCommon.NO_SIMULATION_DATA_INFO;
 });
 
 const yInfo = vue.computed<locCommon.SimulationDataInfo>(() => {
-  return instanceTask ? simulationDataInfo(instanceTask, yParameter.value) : locCommon.NoSimulationDataInfo;
+  return instanceTask ? simulationDataInfo(instanceTask, yParameter.value) : locCommon.NO_SIMULATION_DATA_INFO;
 });
 
 // Our live data, i.e. the data that we have retrieved so far while a simulation is running.

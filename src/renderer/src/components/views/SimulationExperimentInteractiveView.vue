@@ -958,12 +958,13 @@ const appendTarget = vueCommon.useAppendTarget(rootRef as unknown as vue.Ref<HTM
 const compData = vue.computed<PlotData[]>(() => {
   // Combine the live data with the data from the tracked runs.
 
+  const PALETTE_COLORS = colors.PALETTE_COLORS;
+  const PALETTE_COLORS_LENGTH = PALETTE_COLORS.length;
+
   const liveDataVal = liveData.value;
   const runsVal = runs.value;
   const runsCount = runsVal.length;
   const res: PlotData[] = [];
-  const paletteColors = colors.PALETTE_COLORS;
-  const paletteColorsLength = paletteColors.length;
 
   const addRunTraces = (traces: PlotTrace[], plotIndex: number, runIndex: number): void => {
     const run = runsVal[runIndex];
@@ -976,7 +977,7 @@ const compData = vue.computed<PlotData[]>(() => {
       return;
     }
 
-    const runColorIndex = paletteColors.indexOf(run.color);
+    const runColorIndex = PALETTE_COLORS.indexOf(run.color);
     const baseColorIndex = Math.max(0, runColorIndex);
     const data = run.isLiveRun ? liveDataVal[plotIndex] : run.data[plotIndex];
     const dataTraces = data?.traces;
@@ -1002,7 +1003,7 @@ const compData = vue.computed<PlotData[]>(() => {
         runLabel,
         line: {
           ...dataTrace.line,
-          color: paletteColors[(baseColorIndex + k) % paletteColorsLength] ?? colors.DEFAULT_COLOR
+          color: PALETTE_COLORS[(baseColorIndex + k) % PALETTE_COLORS_LENGTH] ?? colors.DEFAULT_COLOR
         },
         legendRank: run.isLiveRun ? 1 : undefined
       });
@@ -1082,6 +1083,13 @@ const serialisedSettings = (settingsToSerialise: SimulationExperimentInteractive
   });
 };
 
+// The issue that tells the user to check our settings (see addInformationIssue()).
+
+const INFORMATION_ISSUE: locApi.Issue = {
+  type: locApi.IssueType.INFORMATION,
+  description: 'Please check the simulation settings and try again.'
+};
+
 const oldSettings = vue.ref<string>(serialisedSettings(settings.value));
 
 // Add an information issue to some simulation issues, telling the user to check our settings (which can be opened using
@@ -1089,14 +1097,9 @@ const oldSettings = vue.ref<string>(serialisedSettings(settings.value));
 // Note: our settings cannot be accessed in simulation-only mode (since our toolbar is hidden), so there is no point in
 //       telling the user to check them.
 
-const informationIssue: locApi.Issue = {
-  type: locApi.IssueType.INFORMATION,
-  description: 'Please check the simulation settings and try again.'
-};
-
 const addInformationIssue = (issues: locApi.Issue[]): void => {
   if (!simulationOnly.value) {
-    issues.push(informationIssue);
+    issues.push(INFORMATION_ISSUE);
   }
 };
 

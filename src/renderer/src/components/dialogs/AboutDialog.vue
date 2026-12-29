@@ -343,7 +343,7 @@ const browserDescription = (): string => {
   }
 
   if (!name) {
-    const browsers: [string, RegExp][] = [
+    const BROWSERS: [string, RegExp][] = [
       ['Edge', /Edg(?:e|A|iOS)?\/(\d+)/],
       ['Opera', /OPR\/(\d+)/],
       ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/],
@@ -351,7 +351,7 @@ const browserDescription = (): string => {
       ['Safari', /Version\/(\d+(?:\.\d+)?).*Safari/]
     ];
 
-    for (const [browserName, browserRegExp] of browsers) {
+    for (const [browserName, browserRegExp] of BROWSERS) {
       const match = userAgent.match(browserRegExp);
 
       if (match) {

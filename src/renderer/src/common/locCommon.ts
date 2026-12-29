@@ -362,7 +362,7 @@ export interface SimulationDataInfo {
 
 // A sentinel value to represent the absence of simulation data information.
 
-export const NoSimulationDataInfo: SimulationDataInfo = {
+export const NO_SIMULATION_DATA_INFO: SimulationDataInfo = {
   type: SimulationDataInfoType.UNKNOWN,
   index: -1
 };
@@ -370,7 +370,7 @@ export const NoSimulationDataInfo: SimulationDataInfo = {
 // A method to check whether the given simulation data information is the sentinel value.
 
 export const isNoSimulationDataInfo = (info: SimulationDataInfo): boolean => {
-  return info === NoSimulationDataInfo;
+  return info === NO_SIMULATION_DATA_INFO;
 };
 
 // A method to retrieve the simulation data information of all the simulation data of an instance task, indexed by name.
@@ -437,7 +437,7 @@ export const simulationDataInfoLookup = (): ((
   return (instanceTask: locApi.SedInstanceTask, name: string): SimulationDataInfo => {
     cache ??= simulationDataInfos(instanceTask);
 
-    return cache.get(name) ?? NoSimulationDataInfo;
+    return cache.get(name) ?? NO_SIMULATION_DATA_INFO;
   };
 };
 
