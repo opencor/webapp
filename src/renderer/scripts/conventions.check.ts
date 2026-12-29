@@ -867,8 +867,8 @@ const checkConstantsAndVariables = (file: string, code: string, lineOffset: numb
   };
 
   // The position of the comment of the given statement, if it starts on the line that follows the given line.
-  // Note: a note is about what precedes it, so it doesn't count as a comment of the given statement. The same goes for a
-  //       directive for a tool and for some code that has been commented out (see checkCommentSpacing()).
+  // Note: a note is about what precedes it, so it doesn't count as a comment of the given statement. The same goes for
+  //       a directive for a tool and for some code that has been commented out (see checkCommentSpacing()).
 
   const commentRightAfter = (line: number, statement: ts.Statement): number | undefined => {
     const range = ts.getLeadingCommentRanges(code, statement.getFullStart())?.[0];
@@ -1031,8 +1031,8 @@ const checkConstantsAndVariables = (file: string, code: string, lineOffset: numb
       });
     }
 
-    // Check that an empty line separates our declarations from the code that follows them, if any, and each of them from
-    // the comment that follows it, if any.
+    // Check that an empty line separates our declarations from the code that follows them, if any, and each of them
+    // from the comment that follows it, if any.
     // Note: a function is a declaration, be it assigned to a variable or not (see Note #3).
 
     const isDeclaration = (statement: ts.Statement): boolean =>
