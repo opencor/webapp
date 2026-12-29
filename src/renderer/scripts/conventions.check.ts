@@ -41,6 +41,7 @@ import { parse as parseVue } from 'vue/compiler-sfc';
 const MAX_COMMENT_WIDTH = 120;
 const UPPER_SNAKE_CASE = /^[A-Z][A-Z0-9_]*$/;
 const HASH_COMMENT_FILES = /\.(gitignore|htaccess|stylelintignore|toml|yml)$|(^|\/)CMakeLists\.txt$/;
+const OWN_LINE_HASH_COMMENT_FILES = /\.(gitignore|htaccess|stylelintignore)$/;
 const SCRIPT_FILES = /\.(js|mjs|ts)$/;
 const CPP_FILES = /\.(cpp|h)$/;
 const DIRECTIVE = /^(\/\/|\/\*\*?|<!--)\s*(@ts-|@type\b|biome-ignore|stylelint-)/;
@@ -163,14 +164,36 @@ const tsCommentRanges = (code: string): [start: number, end: number][] => {
 const cssCommentRanges = (code: string): [start: number, end: number][] =>
   [...code.matchAll(/\/\*[\s\S]*?\*\//g)].map((match: RegExpExecArray) => [match.index, match.index + match[0].length]);
 
-// The ranges (i.e. start and end positions) of the comments of the given C++ code, except for those at the end of a
-// line of code.
+// The ranges (i.e. start and end positions) of the comments of the given C++ code.
+// Note: we also match numbers (since they may contain some digit separators, e.g., 1'000), as well as raw strings,
+//       strings, and characters, so that we do not take for a comment something that they contain (e.g., a URL).
 
 const cppCommentRanges = (code: string): [start: number, end: number][] =>
-  [...code.matchAll(/(?<=^[ \t]*)\/\/.*$|\/\*[\s\S]*?\*\//gm)].map((match: RegExpExecArray) => [
-    match.index,
-    match.index + match[0].length
-  ]);
+  [
+    ...code.matchAll(
+      /\b\d[\w.']*|R"([^()\\\s]*)\([\s\S]*?\)\1"|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|\/\/.*$|\/\*[\s\S]*?\*\//gm
+    )
+  ]
+    .filter((match: RegExpExecArray) => /^\/[/*]/.test(match[0]))
+    .map((match: RegExpExecArray) => [match.index, match.index + match[0].length]);
+
+// The ranges (i.e. start and end positions) of the comments of the given contents of the given file, which has `#`
+// comments.
+// Note #1: some files can only have a comment on a line of its own. In the others, a `#` only starts a comment if it is
+//          at the start of a line or follows a space (e.g., not in a URL).
+// Note #2: we also match strings, so that we do not take for a comment something that they contain. A quote that
+//          follows a letter or a digit (e.g., an apostrophe) doesn't start a string.
+
+const hashCommentRanges = (file: string, contents: string): [start: number, end: number][] =>
+  [
+    ...contents.matchAll(
+      OWN_LINE_HASH_COMMENT_FILES.test(file)
+        ? /(?<=^[ \t]*)#.*$/gm
+        : /(?<![\w\\])(?:"(?:\\.|[^"\\\n])*"|'[^'\n]*')|(?<=^|\s)#.*$/gm
+    )
+  ]
+    .filter((match: RegExpExecArray) => match[0].startsWith('#'))
+    .map((match: RegExpExecArray) => [match.index, match.index + match[0].length]);
 
 // The ranges (i.e. start and end positions) of the given contents of the given file where there may be comments whose
 // lines start with a comment marker (i.e. `//`, `*`, or `#`), and of those where there may be HTML comments.
@@ -229,18 +252,15 @@ const fileCommentRanges = (
 };
 
 // The ranges (i.e. start and end positions) of all the comments of the given contents of the given file.
-// Note: in a file with `#` comments and in a C++ file, this doesn't include the comments at the end of a line of code.
 
 const commentRanges = (file: string, contents: string): [start: number, end: number][] => {
   const { codeRanges, htmlRanges } = fileCommentRanges(file, contents);
-  const matchRanges = (regex: RegExp): [start: number, end: number][] =>
-    [...contents.matchAll(regex)].map((match: RegExpExecArray) => [match.index, match.index + match[0].length]);
 
   return [
-    ...(codeRanges ?? matchRanges(/(?<=^[ \t]*)#.*$/gm)),
-    ...matchRanges(/<!--[\s\S]*?-->/g).filter(([start]) =>
-      htmlRanges.some(([rangeStart, rangeEnd]) => rangeStart <= start && start < rangeEnd)
-    )
+    ...(codeRanges ?? hashCommentRanges(file, contents)),
+    ...[...contents.matchAll(/<!--[\s\S]*?-->/g)]
+      .map((match: RegExpExecArray): [number, number] => [match.index, match.index + match[0].length])
+      .filter(([start]) => htmlRanges.some(([rangeStart, rangeEnd]) => rangeStart <= start && start < rangeEnd))
   ];
 };
 
