@@ -939,6 +939,7 @@ const numberOfDataPoints = vue.computed<string>(() => {
 
   return res;
 });
+
 // The issues with our simulation settings, by field, so that a field with issues can be shown as invalid.
 
 type SimulationField = 'initialPoint' | 'startingPoint' | 'endingPoint' | 'pointInterval';
