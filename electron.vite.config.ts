@@ -73,8 +73,10 @@ export default electronVite.defineConfig({
       exclude: ['libcellml.js', 'oxigraph']
     },
     plugins: [
-      // Note: this must be in sync with src/renderer/vite.config.ts, except for the download-libopencor-js plugin and
-      //       the scope-celldl-editor-css plugin (OpenCOR's Web app doesn't include our CellDL runtime).
+      // Note: this must be in sync with src/renderer/vite.config.ts, except for the download-libopencor-js plugin
+      //       (src/renderer/vite.config.ts downloads libOpenCOR's glue itself), the scope-celldl-editor-css plugin
+      //       (OpenCOR's Web app doesn't include our CellDL runtime), and the service worker and visualiser plugins,
+      //       which are only needed for OpenCOR's Web app.
 
       {
         // Plugin to download libOpenCOR's glue, so that our renderer can also be used as our Web app (e.g., at

@@ -63,8 +63,9 @@ export default vite.defineConfig({
     __UPLOT_VERSION__: JSON.stringify(opencorPlotPackageJson.dependencies.uplot)
   },
   plugins: [
-    // Note: this must be in sync with vite.config.ts, except for the process-css-layers plugin which is only needed for
-    //       the library build (to prevent styles from leaking into and being overridden by host apps).
+    // Note: this must be in sync with vite.config.ts, except for the process-css-layers plugin, which is only needed
+    //       for the library build (to prevent styles from leaking into and being overridden by host apps), and the
+    //       service worker and visualiser plugins, which are only needed for OpenCOR's Web app.
 
     {
       // Plugin to process CSS layers for library distribution:

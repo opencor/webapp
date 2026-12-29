@@ -54,8 +54,9 @@ export default vite.defineConfig({
     __UPLOT_VERSION__: JSON.stringify(opencorPlotPackageJson.dependencies.uplot)
   },
   plugins: [
-    // Note: this must be in sync with electron.vite.config.ts, except for our service worker plugin (OpenCOR doesn't
-    //       need a service worker).
+    // Note: this must be in sync with electron.vite.config.ts and vite.lib.config.ts, except for our service worker and
+    //       visualiser plugins, which are only needed for OpenCOR's Web app, and for the plugins that are specific to
+    //       those files (see the notes in them).
 
     tailwindcssPlugin(),
     stripPrimeIconsFontFacePlugin(),
