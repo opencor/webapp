@@ -367,7 +367,7 @@
       },
       {
         "type": "improved",
-        "description": "Graph panels can now be zoomed and panned using a finger (incl. pinching), a pen or the keyboard, and their legend items are now toggle buttons."
+        "description": "Graph panels can now be zoomed and panned using a finger (incl. pinching), a pen, or the keyboard, and their legend items are now toggle buttons."
       },
       { "type": "improved", "description": "The window title now shows the selected file." },
       {

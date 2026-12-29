@@ -154,7 +154,7 @@ const updateTooltipPosition = (event: Event): void => {
 <style scoped>
 /**
  * A toolbar button, which is a plain <button>, so we cannot rely on a global button reset (e.g., when OpenCOR is
- * embedded in a host app without one), hence we explicitly set its padding, border, background colour and font (which
+ * embedded in a host app without one), hence we explicitly set its padding, border, background colour, and font (which
  * our tooltip inherits).
  */
 

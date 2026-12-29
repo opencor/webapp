@@ -130,7 +130,7 @@ jobs:
     concurrency:
       group: web-app-deployment-app
       cancel-in-progress: false
-    # Note: our deployments must not overlap since they would otherwise interfere with one another, e.g. when uploading
+    # Note: our deployments must not overlap since they would otherwise interfere with one another, e.g., when uploading
     #       index.html or when pruning our old assets (see below).
     steps:
       - name: Set the timezone to New Zealand

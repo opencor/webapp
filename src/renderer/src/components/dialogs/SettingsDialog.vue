@@ -188,7 +188,7 @@ label.settings-row {
 
 /**
  * A theme option, which is a plain <button>, so we cannot rely on a global button reset (e.g., when OpenCOR is embedded
- * in a host app without one), hence we explicitly set its padding, border, background and font.
+ * in a host app without one), hence we explicitly set its padding, border, background, and font.
  */
 
 .theme-option {

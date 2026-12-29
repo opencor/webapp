@@ -615,7 +615,7 @@ vue.onBeforeUnmount(() => {
  *          if it is used somewhere (e.g., by a host application, if we are used as a library), so we make sure that the
  *          properties that it sets and that matter to us are set here too.
  * Note #2: our buttons are plain <button>s, so we cannot rely on a global button reset (e.g., when OpenCOR is embedded
- *          in a host app without one), hence we explicitly set their padding, border and background.
+ *          in a host app without one), hence we explicitly set their padding, border, and background.
  */
 
 .p-inputnumber-button {

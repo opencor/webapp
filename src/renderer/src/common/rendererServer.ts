@@ -1,7 +1,7 @@
 // Note: this is a very simple HTTP server to serve the renderer files from out/renderer. This is needed so that we can
-// authenticate with GitHub OAuth when running the packaged version of OpenCOR. This means that we can get away with not
-// checking a lot of things since the server is only accessible from localhost and only serves our own files. Still, we
-// must make sure that a request cannot result in an exception being thrown in our main process.
+//       authenticate with GitHub OAuth when running the packaged version of OpenCOR. This means that we can get away
+//       with not checking a lot of things since the server is only accessible from localhost and only serves our own
+//       files. Still, we must make sure that a request cannot result in an exception being thrown in our main process.
 
 import { createReadStream, promises as fs } from 'node:fs';
 import http from 'node:http';

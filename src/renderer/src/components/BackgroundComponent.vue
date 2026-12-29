@@ -277,7 +277,7 @@ const ACTIONS: { label: string; icon: string; shortcut?: string; command: () => 
 
 /**
  * An action, which is a plain <button>, so we cannot rely on a global button reset (e.g., when OpenCOR is embedded in a
- * host app without one), hence we explicitly set its padding, border, background and font.
+ * host app without one), hence we explicitly set its padding, border, background, and font.
  */
 
 .action {
@@ -357,7 +357,7 @@ const ACTIONS: { label: string; icon: string; shortcut?: string; command: () => 
 
 /**
  * A recent file, which is a plain <button>, so we cannot rely on a global button reset (e.g., when OpenCOR is embedded
- * in a host app without one), hence we explicitly set its padding, border, background and font.
+ * in a host app without one), hence we explicitly set its padding, border, background, and font.
  */
 
 .recent-file {
@@ -391,7 +391,7 @@ const ACTIONS: { label: string; icon: string; shortcut?: string; command: () => 
  *          focus, except on a device without hover (e.g., a tablet), where it couldn't otherwise be revealed before
  *          being tapped, yet it would still be tappable (since it is only transparent).
  * Note #2: the remove button of a recent file is a plain <button>, so we cannot rely on a global button reset (e.g.,
- *          when OpenCOR is embedded in a host app without one), hence we explicitly set its padding, border and
+ *          when OpenCOR is embedded in a host app without one), hence we explicitly set its padding, border, and
  *          background colour.
  */
 
