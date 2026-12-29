@@ -63,7 +63,7 @@ Whenever a change affects how something looks, take screenshots of it before and
 3. Run the same checks as CI (see `.github/workflows/ci.yml`), without any error or warning:
 
    ```sh
-   bun format:check && bun lint:check && bun typecheck && bun run build && bun build:web && (cd src/renderer && bun build:lib)
+   bun format:check && bun conventions:check && bun lint:check && bun typecheck && bun run build && bun build:web && (cd src/renderer && bun build:lib)
    ```
 
    CI also runs `bun changelog:check`, which fails until the changelog has an entry for the current version (see [Changelog](#changelog)).
@@ -101,7 +101,9 @@ When adding to or changing the API of our component (i.e. its props, events, and
 
 # Code conventions
 
-Some of the existing code does not follow all of these conventions. Follow them in what you add or change, but do not fix unrelated code unless asked to.
+`bun conventions:check` checks some of these conventions (see `src/renderer/scripts/conventions.check.ts`): trailing spaces and final newlines, the comma after "e.g." and none after "i.e.", the labelling and alignment of notes, the empty line between a comment and the code to which it applies, and the rules for constants and variables (but it relies on the name of an array or object, i.e. it does not report one that is never changed and yet is not in UPPER_SNAKE_CASE). The others (e.g., British English, the Oxford comma, arrow functions, and filling comments to 120 columns) need checking by hand.
+
+If you come across some existing code that does not follow these conventions, then say so, but do not fix it unless it is part of what you are changing or you are asked to.
 
 ## General
 
@@ -126,6 +128,6 @@ Some of the existing code does not follow all of these conventions. Follow them 
 ## Comments
 
 - Fill comments to as close to 120 columns as possible, without going over.
-- Leave an empty line between a comment and the code to which it applies. This does not apply to a comment at the end of a line of code. Nor does it apply to a directive for a tool (e.g., `biome-ignore` or `@ts-expect-error`) or to some code that has been commented out.
+- Leave an empty line between a comment and the code to which it applies. This does not apply to a comment at the end of a line of code. Nor does it apply to a directive for a tool (e.g., `biome-ignore` or `@ts-expect-error`) or to some code that has been commented out, which must start with `TODO: enable ` or, in a template, with an element (see `COMMENTED_OUT_CODE` in `src/renderer/scripts/conventions.check.ts`).
 - Use `Note:` for a single note, and `Note #1:`, `Note #2:`, etc. when there is more than one. Align continuation lines under the text that follows the label.
 - Do not reflow preformatted comments, such as tables or equation layouts.
