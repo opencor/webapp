@@ -101,8 +101,8 @@ electron.contextBridge.exposeInMainWorld('electronApi', {
   // Renderer process asking the main process to do something for it.
 
   applyTheme: (theme: OpenCORTheme) => electron.ipcRenderer.invoke('apply-theme', theme),
-  canSaveFile: (filePath: string): Promise<boolean> => electron.ipcRenderer.invoke('can-save-file', filePath),
   cancelUpdateDownload: () => electron.ipcRenderer.invoke('cancel-update-download'),
+  canSaveFile: (filePath: string): Promise<boolean> => electron.ipcRenderer.invoke('can-save-file', filePath),
   checkForUpdates: (atStartup: boolean) => electron.ipcRenderer.invoke('check-for-updates', atStartup),
   closeConfirmed: () => electron.ipcRenderer.invoke('close-confirmed'),
   closeRequestReceived: () => electron.ipcRenderer.invoke('close-request-received'),
@@ -224,6 +224,9 @@ electron.contextBridge.exposeInMainWorld('locApi', {
   sedDocumentSimulationCount: (documentId: number) => loc.sedDocumentSimulationCount(documentId),
   sedDocumentSimulationType: (documentId: number, index: number) => loc.sedDocumentSimulationType(documentId, index),
   sedDocumentSerialise: (documentId: number) => loc.sedDocumentSerialise(documentId),
+
+  // SedModel API.
+
   sedModelFilePath: (documentId: number, index: number) => loc.sedModelFilePath(documentId, index),
   sedModelAddChange: (
     documentId: number,
@@ -233,7 +236,13 @@ electron.contextBridge.exposeInMainWorld('locApi', {
     newValue: string
   ) => loc.sedModelAddChange(documentId, index, componentName, variableName, newValue),
   sedModelRemoveAllChanges: (documentId: number, index: number) => loc.sedModelRemoveAllChanges(documentId, index),
+
+  // SedOneStep API.
+
   sedOneStepStep: (documentId: number, index: number) => loc.sedOneStepStep(documentId, index),
+
+  // SedUniformTimeCourse API.
+
   sedUniformTimeCourseInitialTime: (documentId: number, index: number) =>
     loc.sedUniformTimeCourseInitialTime(documentId, index),
   sedUniformTimeCourseSetInitialTime: (documentId: number, index: number, value: number) =>
