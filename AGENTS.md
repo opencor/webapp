@@ -48,7 +48,7 @@ cd src/renderer && bun install && bun build:lib
 Whenever a change affects how something looks, take screenshots of it before and after the change, without waiting to be asked. Likewise, whenever asked for screenshots:
 
 - Take them by driving the installed Google Chrome (`/Applications/Google Chrome.app/Contents/MacOS/Google Chrome`) headless, against OpenCOR's Web app served locally. Do not add a dependency to our `package.json` files for this.
-- Save them in `screenshots/<name>/` (e.g., `screenshots/finding1/before.png` and `screenshots/finding1/after.png`), together with whatever was used to take them. `screenshots/` is only there to check things: it is ignored by Git (see `.gitignore`), so it is never committed. Never keep anything in it that must last.
+- Save them in `screenshots/<name>/` (e.g., `screenshots/finding1/before.png` and `screenshots/finding1/after.png`), together with whatever was used to take them. `screenshots/` is only there to check things: it is ignored by Git (see `.gitignore`), so it is never committed, and `bun clean` removes it, so never keep anything in it that must last.
 - Give them as links using plain absolute paths (e.g., `/Users/.../screenshots/finding1/before.png`), and never open them.
 
 # Before calling something done
