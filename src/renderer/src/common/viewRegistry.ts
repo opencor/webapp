@@ -6,7 +6,7 @@ import type { FileType, File } from '../libopencor/locApi';
 
 // View categories.
 
-export const ViewCategory = {
+export const VIEW_CATEGORIES = {
   Editing: {
     id: 'editing',
     color: 'var(--p-blue-500)'
@@ -21,7 +21,7 @@ export const ViewCategory = {
   }
 } as const;
 
-export type ViewCategory = (typeof ViewCategory)[keyof typeof ViewCategory];
+export type ViewCategory = (typeof VIEW_CATEGORIES)[keyof typeof VIEW_CATEGORIES];
 
 // View descriptor.
 // Note: a view's icon is either the CSS class of a font icon (e.g., 'pi pi-chart-line') or the URL of a monochrome

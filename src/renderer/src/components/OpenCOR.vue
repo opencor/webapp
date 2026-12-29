@@ -178,7 +178,7 @@ import * as initialisation from '../common/initialisation';
 import * as locCommon from '../common/locCommon';
 import { settings } from '../common/settings';
 import * as version from '../common/version';
-import { useViewRegistry, ViewCategory } from '../common/viewRegistry';
+import { useViewRegistry, VIEW_CATEGORIES } from '../common/viewRegistry';
 import * as vueCommon from '../common/vueCommon';
 import * as webAppFolders from '../common/webAppFolders';
 import * as webAppSession from '../common/webAppSession';
@@ -3152,7 +3152,7 @@ vue.onMounted(() => {
 
   viewRegistry.register({
     id: 'celldl-editor',
-    category: ViewCategory.Editing,
+    category: VIEW_CATEGORIES.Editing,
     label: 'CellDL Editor',
     icon: { url: celldlIcon },
     component: vue.defineAsyncComponent(() => import('./views/CellDLEditorView.vue')),
@@ -3162,7 +3162,7 @@ vue.onMounted(() => {
 
   viewRegistry.register({
     id: 'simulation-experiment-standard',
-    category: ViewCategory.Simulation,
+    category: VIEW_CATEGORIES.Simulation,
     label: 'Standard Simulation Experiment',
     icon: 'pi pi-chart-line',
     component: SimulationExperimentStandardView,
@@ -3171,7 +3171,7 @@ vue.onMounted(() => {
 
   viewRegistry.register({
     id: 'simulation-experiment-interactive',
-    category: ViewCategory.Simulation,
+    category: VIEW_CATEGORIES.Simulation,
     label: 'Interactive Simulation Experiment',
     icon: 'pi pi-sliders-h',
     component: SimulationExperimentInteractiveView,

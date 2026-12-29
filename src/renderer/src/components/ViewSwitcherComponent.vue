@@ -43,12 +43,7 @@ import * as vue from 'vue';
 
 import { HINT_DELAY } from '../common/constants';
 import { hasFocusRing } from '../common/focusRing';
-import {
-  type ViewDescriptor,
-  useViewRegistry,
-  ViewCategory,
-  type ViewCategory as ViewCategoryType
-} from '../common/viewRegistry';
+import { type ViewCategory, type ViewDescriptor, useViewRegistry, VIEW_CATEGORIES } from '../common/viewRegistry';
 
 const props = defineProps<{
   activeViewId: string;
@@ -62,10 +57,10 @@ const viewRegistry = useViewRegistry();
 
 // Compute the list of view categories that have at least one view, along with their corresponding views.
 
-const categoriesWithViews = vue.computed<Array<[ViewCategoryType, ViewDescriptor[]]>>(() => {
-  const res: Array<[ViewCategoryType, ViewDescriptor[]]> = [];
+const categoriesWithViews = vue.computed<Array<[ViewCategory, ViewDescriptor[]]>>(() => {
+  const res: Array<[ViewCategory, ViewDescriptor[]]> = [];
 
-  for (const category of Object.values(ViewCategory)) {
+  for (const category of Object.values(VIEW_CATEGORIES)) {
     const views = viewRegistry.descriptors(category);
 
     if (views.length > 0) {

@@ -152,7 +152,7 @@ import { electronApi } from '../common/electronApi';
 import { hasFocusRing } from '../common/focusRing';
 import { vHint } from '../common/hint';
 import * as locCommon from '../common/locCommon';
-import { type FileEditor, useViewRegistry, ViewCategory } from '../common/viewRegistry';
+import { type FileEditor, useViewRegistry, VIEW_CATEGORIES } from '../common/viewRegistry';
 import * as vueCommon from '../common/vueCommon';
 import * as webAppFolders from '../common/webAppFolders';
 import * as locApi from '../libopencor/locApi';
@@ -285,7 +285,7 @@ const view = (fileTab: FileTab): View => {
       props: {
         viewName: viewDescriptor.label,
         viewCategory: viewDescriptor.category,
-        supportingViews: Object.values(ViewCategory)
+        supportingViews: Object.values(VIEW_CATEGORIES)
           .flatMap((viewCategory) => viewRegistry.descriptors(viewCategory))
           .filter((descriptor) => viewRegistry.isApplicable(descriptor, fileTab.file)),
         onSelectView: (viewId: string) => {
