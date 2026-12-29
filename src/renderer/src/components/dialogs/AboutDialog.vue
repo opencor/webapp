@@ -68,9 +68,9 @@
         <!-- Links -->
 
         <div class="links">
-          <a href="https://opencor.ws/" target="_blank" rel="noopener"><i class="pi pi-home"></i>Website</a>
-          <a href="https://github.com/opencor/webapp" target="_blank" rel="noopener"><i class="pi pi-github"></i>Source code</a>
-          <a href="https://github.com/opencor/webapp/issues/new" target="_blank" rel="noopener"><i class="pi pi-exclamation-circle"></i>Report an issue</a>
+          <a href="https://opencor.ws/" target="_blank" rel="noopener"><i class="pi pi-home"></i><span>Website</span></a>
+          <a href="https://github.com/opencor/webapp" target="_blank" rel="noopener"><i class="pi pi-github"></i><span>Source code</span></a>
+          <a href="https://github.com/opencor/webapp/issues/new" target="_blank" rel="noopener"><i class="pi pi-exclamation-circle"></i><span>Report an issue</span></a>
         </div>
         <Button label="OK" autofocus @click="$emit('close')" />
       </div>
@@ -557,7 +557,8 @@ const copyDetails = (): void => {
   text-decoration: none;
 }
 
-.links a:hover {
+.links a:hover span,
+.links a:focus-visible span {
   text-decoration: underline;
 }
 
