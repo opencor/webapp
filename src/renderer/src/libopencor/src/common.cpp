@@ -1,6 +1,6 @@
 #include "common.h"
 
-libOpenCOR::FileManager fileManager = libOpenCOR::FileManager::instance();
+libOpenCOR::FileManager &fileManager = libOpenCOR::FileManager::instance();
 
 // Note: our global maps are intentionally never destroyed (i.e. they are allocated on the heap and never deleted).
 //       Indeed, they would otherwise get destroyed during static destruction, i.e. possibly after libOpenCOR's own
