@@ -176,11 +176,65 @@ import '@opencor/opencor/style.css';
 
   OpenCOR also always exposes the following methods, which only have an effect when an `omex` prop is provided:
 
-  - `trackSimulationData(modelParameters: string[])`: adds the given parameter names to the list of tracked simulation data.
+  - `addExternalData(csv: string, voiExpression: string | undefined, modelParameters: string[])`: adds some external data (e.g., experimental data) to the plots, alongside the simulation data to which they correspond. The outcome is reported through an `externalData` event (see below), including when no `omex` prop is provided, in which case it is always an issue.
+    - `csv`: the external data, either as the URL of a CSV file or as the contents of a CSV file. The first line must be a header, the first column must contain the values of the variable of integration (VOI), and the other columns must contain the data. All the values must be numbers. The same data can only be added once.
+    - `voiExpression`: the expression used to convert the VOI values in the CSV file, referred to as `voi`, to those of the model (e.g., `1000*voi` if the CSV file uses seconds while the model uses milliseconds). If it is `undefined`, then the VOI values are used as they are.
+    - `modelParameters`: the names of the parameters to which the data columns correspond, in the same order as those columns and with exactly one name per data column. An external data trace is only added for a plot trace that uses one of those parameters.
+  - `trackSimulationData(modelParameters: string[])`: adds the given parameter names to the list of tracked simulation data, the values of which are reported through `simulationData` events (see below).
   - `untrackSimulationData(modelParameters: string[])`: removes the given parameter names from the list of tracked simulation data.
   - `untrackAllSimulationData()`: clears the list of tracked simulation data.
 
-  A parameter name is a string that identifies a parameter in the model and consists of the component in which the parameter is located and the name of the parameter itself, separated by a slash. For instance, `main/x` identifies the `x` parameter in the `main` component.
+  A parameter name is a string that identifies a parameter in the model and consists of the component in which the parameter is located and the name of the parameter itself, separated by a slash. For instance, `main/x` identifies the `x` parameter in the `main` component. When tracking simulation data, `VOI` can also be used to refer to the variable of integration, whatever its name.
+
+- **Events:**
+
+  OpenCOR emits the following events, each with an object that has a `type` and some `issues` (an array of strings, which is empty unless `type` is `'issue'`):
+
+  | Name             | Type                                  | Other fields     | Description                                                                                                                                                                            |
+  | ---------------- | ------------------------------------- | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+  | `externalData`   | `'added'` \| `'issue'`                | `csv`            | Some external data was added or could not be added, following a call to `addExternalData()`. `csv` is the value that was passed to that method.                                        |
+  | `file`           | `'opened'` \| `'closed'` \| `'issue'` | `filePath`       | A file was opened, was closed, or could not be opened. This event is also emitted when no `omex` prop is provided.                                                                     |
+  | `simulationData` | `'updated'` \| `'issue'`              | `simulationData` | The values of the tracked simulation data, emitted when calling `trackSimulationData()` and every time a simulation run completes successfully, as long as some data is being tracked. |
+
+  `simulationData` maps the name of each tracked parameter to a `{ data: Float64Array; unit: string }` object. If `type` is `'issue'` (e.g., no simulation run has completed yet or a parameter does not exist), then `data` and `unit` are empty for the parameters whose values could not be retrieved.
+
+  The types of those events (i.e. `OpenCORExternalDataEvent`, `OpenCORFileEvent`, and `OpenCORSimulationDataEvent`) and of the exposed methods (i.e. `OpenCORExpose`) are exported by the package. For instance:
+
+```vue
+<template>
+  <OpenCOR
+    ref="opencorRef"
+    omex="https://raw.githubusercontent.com/opencor/webapp/refs/heads/main/tests/models/ui/lorenz.omex"
+    @file="onFile"
+    @simulationData="onSimulationData"
+  />
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import OpenCOR, {
+  type OpenCORExpose,
+  type OpenCORFileEvent,
+  type OpenCORSimulationDataEvent
+} from '@opencor/opencor';
+import '@opencor/opencor/style.css';
+
+const opencorRef = ref<OpenCORExpose>();
+
+const onFile = (event: OpenCORFileEvent): void => {
+  if (event.type === 'opened') {
+    opencorRef.value?.trackSimulationData(['VOI', 'main/x']);
+  }
+};
+
+const onSimulationData = (event: OpenCORSimulationDataEvent): void => {
+  if (event.type === 'updated') {
+    console.log(event.simulationData['main/x']?.data);
+  }
+};
+</script>
+```
 
 ## Actions
 
