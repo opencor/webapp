@@ -193,7 +193,7 @@ electron.contextBridge.exposeInMainWorld('electronApi', {
 });
 
 // Give our renderer process access to the native node module for libOpenCOR.
-// Note: this must be in sync with src/libopencor/src/main.cpp.
+// Note: this must be in sync with src/renderer/src/libopencor/src/main.cpp.
 
 electron.contextBridge.exposeInMainWorld('locApi', {
   // Some general methods.
