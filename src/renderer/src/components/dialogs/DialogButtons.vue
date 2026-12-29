@@ -10,7 +10,7 @@ import * as common from '../../common/common';
 // Note: we reorder our buttons themselves (rather than only how they are laid out, e.g., using row-reverse), so that
 //       the keyboard focus goes from one button to the next in the order in which they are shown.
 
-const PRIMARY_BUTTON_LAST = !common.isWindows();
+const primaryButtonLast = !common.isWindows();
 
 // Our buttons, i.e. the vnodes of our default slot, without the comments that Vue leaves for a v-if that is false and
 // with the contents of fragments (e.g., a template with a v-if).
@@ -35,7 +35,7 @@ export default vue.defineComponent({
     return () => {
       const orderedButtons = buttons(slots.default?.() ?? []);
 
-      if (PRIMARY_BUTTON_LAST && orderedButtons.length > 1) {
+      if (primaryButtonLast && orderedButtons.length > 1) {
         orderedButtons.push(orderedButtons.shift() as vue.VNode);
       }
 

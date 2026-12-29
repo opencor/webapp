@@ -6,7 +6,7 @@
         <img class="logo" src="../assets/logo.svg" alt="OpenCOR" />
         <template v-if="actions">
           <div ref="actionsRef" class="actions opencor-panel">
-            <button v-for="action in ACTIONS" :key="action.label" class="action"
+            <button v-for="action in actionItems" :key="action.label" class="action"
               type="button"
               @mousedown.prevent
               @click="action.command"
@@ -53,7 +53,7 @@
       </div>
       <div class="footer">
         <span>Version {{ currentVersion }}</span>
-        <span class="footer-copyright"> · Copyright © {{ COPYRIGHT }}</span>
+        <span class="footer-copyright"> · Copyright © {{ copyright }}</span>
       </div>
     </div>
   </div>
@@ -63,7 +63,7 @@
 import * as vue from 'vue';
 
 import * as common from '../common/common';
-import { COPYRIGHT } from '../common/constants';
+import { copyright } from '../common/constants';
 import { vHint } from '../common/hint';
 import { currentVersion } from '../common/version';
 
@@ -157,7 +157,7 @@ const shortcut = (windowsOrLinuxShortcut: string, macOsShortcut: string): string
   return isWindowsOrLinux ? windowsOrLinuxShortcut : isMacOs ? macOsShortcut : undefined;
 };
 
-const ACTIONS: { label: string; icon: string; shortcut?: string; command: () => void }[] = [
+const actionItems: { label: string; icon: string; shortcut?: string; command: () => void }[] = [
   {
     label: 'Open...',
     icon: 'pi pi-folder-open',

@@ -1,6 +1,6 @@
 import * as electron from 'electron';
 
-import { COPYRIGHT } from '../renderer/src/common/constants';
+import { copyright } from '../renderer/src/common/constants';
 
 import { ApplicationWindow } from './ApplicationWindow';
 import { electronConf, type ElectronConfState } from './index';
@@ -46,7 +46,7 @@ export class SplashScreenWindow extends ApplicationWindow {
 
     this.loadFile('./src/main/assets/splashscreen.html', {
       query: {
-        copyright: COPYRIGHT,
+        copyright,
         version: electron.app.getVersion()
       }
     }).catch((error: unknown) => {

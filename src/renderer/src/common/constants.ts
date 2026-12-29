@@ -41,4 +41,4 @@ export const SPIN_LARGE_STEP_FACTOR: number = 10;
 
 const crtYear: number = new Date().getFullYear();
 
-export const COPYRIGHT: string = crtYear === 2025 ? '2025' : `2025-${crtYear}`;
+export const copyright: string = crtYear === 2025 ? '2025' : `2025-${crtYear}`;

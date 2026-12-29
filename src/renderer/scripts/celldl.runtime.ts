@@ -22,7 +22,7 @@ import { sha256, shortSha256 } from './hash.ts';
 // Note #3: our CellDL runtime is served cross-origin to our library, so we add a .htaccess file to its folder to set
 //          the required headers. Its files never change, so they can also be cached for good.
 
-const CONFIG_FILES = [
+const configFiles = [
   path.join(import.meta.dirname, '..', 'vite.celldl.config.ts'),
   path.join(import.meta.dirname, 'celldl.plugin.ts'),
   path.join(import.meta.dirname, 'celldl.runtime.ts'),
@@ -47,7 +47,7 @@ export const buildCellDLRuntime = async (publicDir: string): Promise<string> => 
           emptyOutDir: true,
           outDir: tmpDir
         },
-        configFile: CONFIG_FILES[0],
+        configFile: configFiles[0],
         logLevel: 'warn',
         mode: 'production'
       })
@@ -83,7 +83,7 @@ export const buildCellDLRuntime = async (publicDir: string): Promise<string> => 
       sha256(`vite@${vite.version}`),
       sha256(`rolldown@${vite.rolldownVersion}`),
       sha256(`vue@${(require('vue/package.json') as { version: string }).version}`),
-      ...CONFIG_FILES.map((file) => sha256(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')))
+      ...configFiles.map((file) => sha256(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')))
     ];
 
     for (const output of outputs) {
