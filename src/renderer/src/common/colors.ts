@@ -12,7 +12,7 @@ export const PALETTE: Record<string, string> = {
   '#b07aa1': 'Purple',
   '#ff9da7': 'Pink',
   '#9c755f': 'Brown',
-  '#bab0ac': 'Gray'
+  '#bab0ac': 'Grey'
 };
 
 export const REVERTED_PALETTE: Record<string, string> = Object.fromEntries(
