@@ -10,7 +10,8 @@
 //     - a constant is named in UPPER_SNAKE_CASE;
 //     - within a group of declarations, constants come first (unless they depend on another variable of their group);
 //     - within a group of declarations, an empty line separates our constants from our other variables;
-//     - an empty line separates a group of declarations from the code (and its comment, if any) that follows it; and
+//     - an empty line separates a group of declarations from the code that follows it, and a declaration from the
+//       comment that follows it (unless it is a note about that declaration); and
 //     - in a Vue component, models, props, and emits come before any constant or variable.
 // Note #1: we use the compiler API of TypeScript 6 (see the typescript-6 package alias in package.json), since that of
 //          TypeScript 7 is not available from JavaScript.
@@ -473,8 +474,8 @@ const checkConstantsAndVariables = (file: string, code: string, lineOffset: numb
   );
   const lines = code.split('\n');
   const lineOf = (position: number): number => sourceFile.getLineAndCharacterOfPosition(position).line;
-  const report = (node: ts.Node, message: string): void => {
-    issues.push(`${file}:${lineOf(node.getStart()) + 1 + lineOffset}: ${message}`);
+  const report = (node: ts.Node, message: string, position: number = node.getStart()): void => {
+    issues.push(`${file}:${lineOf(position) + 1 + lineOffset}: ${message}`);
   };
 
   // The identifiers that the given node declares, be it for its own scope (e.g., as a parameter) or in its statements
@@ -865,24 +866,24 @@ const checkConstantsAndVariables = (file: string, code: string, lineOffset: numb
     );
   };
 
-  // Whether the given statement has a comment that starts on the line that follows the given line.
+  // The position of the comment of the given statement, if it starts on the line that follows the given line.
   // Note: a note is about what precedes it, so it doesn't count as a comment of the given statement. The same goes for a
   //       directive for a tool and for some code that has been commented out (see checkCommentSpacing()).
 
-  const hasCommentRightAfter = (line: number, statement: ts.Statement): boolean => {
+  const commentRightAfter = (line: number, statement: ts.Statement): number | undefined => {
     const range = ts.getLeadingCommentRanges(code, statement.getFullStart())?.[0];
 
     if (!range || lineOf(range.pos) !== line + 1) {
-      return false;
+      return undefined;
     }
 
     const comment = code.slice(range.pos, range.end);
 
-    return (
-      !DIRECTIVE.test(comment) &&
-      !COMMENTED_OUT_CODE.test(comment) &&
-      !NOTE_LABEL.test(comment.replace(/^(\/\/|\/\*[\s*]*)/, ''))
-    );
+    return DIRECTIVE.test(comment) ||
+      COMMENTED_OUT_CODE.test(comment) ||
+      NOTE_LABEL.test(comment.replace(/^(\/\/|\/\*[\s*]*)/, ''))
+      ? undefined
+      : range.pos;
   };
 
   // Check the given statements, given the constants and the (other) variables of the outer scopes.
@@ -1030,7 +1031,8 @@ const checkConstantsAndVariables = (file: string, code: string, lineOffset: numb
       });
     }
 
-    // Check that an empty line separates our declarations from the code that follows them, if any.
+    // Check that an empty line separates our declarations from the code that follows them, if any, and each of them from
+    // the comment that follows it, if any.
     // Note: a function is a declaration, be it assigned to a variable or not (see Note #3).
 
     const isDeclaration = (statement: ts.Statement): boolean =>
@@ -1039,13 +1041,16 @@ const checkConstantsAndVariables = (file: string, code: string, lineOffset: numb
     statements.forEach((statement: ts.Statement, index: number) => {
       const nextStatement = statements[index + 1];
 
-      if (
-        nextStatement &&
-        isDeclaration(statement) &&
-        !isDeclaration(nextStatement) &&
-        (!hasEmptyLineBetween(lineOf(statement.getEnd()), lineOf(nextStatement.getStart())) ||
-          hasCommentRightAfter(lineOf(statement.getEnd()), nextStatement))
-      ) {
+      if (!nextStatement || !isDeclaration(statement)) {
+        return;
+      }
+
+      const endLine = lineOf(statement.getEnd());
+      const commentPosition = commentRightAfter(endLine, nextStatement);
+
+      if (commentPosition !== undefined) {
+        report(nextStatement, 'no empty line between a declaration and the comment that follows it.', commentPosition);
+      } else if (!isDeclaration(nextStatement) && !hasEmptyLineBetween(endLine, lineOf(nextStatement.getStart()))) {
         report(nextStatement, 'no empty line between some declarations and the code that follows them.');
       }
     });

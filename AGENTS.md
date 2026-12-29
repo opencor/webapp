@@ -122,7 +122,7 @@ If you come across some existing code that does not follow these conventions, th
 - A constant is a variable initialised only from literals, enum values, other constants, and pure operations on them, including an array or object that is created from them and never changed. Its name is in UPPER_SNAKE_CASE.
 - A group is a run of consecutive declarations in the same block, separated only by empty lines or comments attached to a declaration. Any other code ends a group.
 - Within a group, declare constants first, then leave an empty line, then declare the other variables. Never move a declaration out of its group, and leave a constant where it is if it depends on a variable of its group.
-- Leave an empty line between declarations and the code that follows them.
+- Leave an empty line between declarations and the code that follows them, and between a declaration and a comment that follows it, unless that comment is a note about that declaration (e.g., `// Note: ...`), a directive for a tool, or some code that has been commented out.
 - In a Vue component, models, props, and emits (i.e. `defineModel()`, `defineProps()`, and `defineEmits()`) are defined first, before any constant, and are not part of a group.
 
 ## Comments
