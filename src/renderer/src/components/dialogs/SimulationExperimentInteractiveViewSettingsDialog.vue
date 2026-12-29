@@ -740,9 +740,9 @@ const DEFAULT_TAB = 'interactive';
 const DEFAULT_INTERACTIVE_TAB = 'simulationInputs';
 const MAX_PLOTS = 9;
 
-function deepCloneSettings(
+const deepCloneSettings = (
   settings: SimulationExperimentInteractiveViewSettings
-): SimulationExperimentInteractiveViewSettings {
+): SimulationExperimentInteractiveViewSettings => {
   // Perform a deep clone of our settings.
   // Note: our external data values (i.e. Float64Arrays) are shared rather than copied (see cloneUiJson()), which is
   //       fine since we never modify them in place.
@@ -762,7 +762,7 @@ function deepCloneSettings(
   locApi.normaliseUiJson(uiJson);
 
   return deepClonedSettings;
-}
+};
 
 const addToast = useOpenCORToast();
 const localSettings = vue.ref<SimulationExperimentInteractiveViewSettings>(deepCloneSettings(props.settings));

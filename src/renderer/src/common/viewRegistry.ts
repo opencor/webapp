@@ -68,7 +68,7 @@ export const useViewRegistry = vueusecore.createGlobalState(() => {
   //       previous one in place (e.g., multiple OpenCOR instances mounted in the same page register the same
   //       descriptors), so the registry never grows unbounded.
 
-  function register(descriptor: ViewDescriptor): void {
+  const register = (descriptor: ViewDescriptor): void => {
     const descriptorIndex = _descriptorIndices.get(descriptor.id);
 
     if (descriptorIndex === undefined) {
@@ -77,7 +77,7 @@ export const useViewRegistry = vueusecore.createGlobalState(() => {
     } else {
       _descriptors[descriptorIndex] = descriptor;
     }
-  }
+  };
 
   // Determine whether a view descriptor is applicable to a given file.
   // Note: a view may further restrict the files it supports (e.g., our CellDL Editor view only supports unknown files
@@ -91,19 +91,19 @@ export const useViewRegistry = vueusecore.createGlobalState(() => {
   // Note: the user's chosen view is always returned, whether or not it is applicable to the file (in which case it is
   //       up to the caller to indicate that the view is not supported for the given file type).
 
-  function resolve(activeViewId: string): ViewDescriptor | null {
+  const resolve = (activeViewId: string): ViewDescriptor | null => {
     return (
       _descriptors.find((descriptor) => {
         return descriptor.id === activeViewId;
       }) ?? null
     );
-  }
+  };
 
   // Return all the descriptors for a given category.
 
-  function descriptors(category: ViewCategory): ViewDescriptor[] {
+  const descriptors = (category: ViewCategory): ViewDescriptor[] => {
     return _descriptors.filter((descriptor) => descriptor.category === category);
-  }
+  };
 
   // Register/unregister the editor of a file.
   // Note #1: a file has at most one editor, i.e. registering an editor for a file replaces its previous editor, if any.
@@ -116,23 +116,23 @@ export const useViewRegistry = vueusecore.createGlobalState(() => {
   // Note #2: a file may be accessed through a reactive proxy (e.g., through a file tab), so we use the raw file as our
   //          key.
 
-  function registerFileEditor(file: File, fileEditor: FileEditor): void {
+  const registerFileEditor = (file: File, fileEditor: FileEditor): void => {
     _fileEditors.set(vue.toRaw(file), fileEditor);
-  }
+  };
 
-  function unregisterFileEditor(file: File, fileEditor: FileEditor): void {
+  const unregisterFileEditor = (file: File, fileEditor: FileEditor): void => {
     const rawFile = vue.toRaw(file);
 
     if (_fileEditors.get(rawFile) === fileEditor) {
       _fileEditors.delete(rawFile);
     }
-  }
+  };
 
   // Return the editor of a file, if any.
 
-  function fileEditor(file: File): FileEditor | undefined {
+  const fileEditor = (file: File): FileEditor | undefined => {
     return _fileEditors.get(vue.toRaw(file));
-  }
+  };
 
   // Mark a file as having unsaved contents, i.e. contents that are not those of the file itself (e.g., a file that was
   // edited while it was being saved under another name, see ContentsComponent.doSaveFileAs()), so that its editor
@@ -145,23 +145,23 @@ export const useViewRegistry = vueusecore.createGlobalState(() => {
 
   const _unsavedContentsFilesVersion = vue.ref<number>(0);
 
-  function markUnsavedContents(file: File): void {
+  const markUnsavedContents = (file: File): void => {
     _unsavedContentsFiles.add(vue.toRaw(file));
 
     ++_unsavedContentsFilesVersion.value;
-  }
+  };
 
-  function clearUnsavedContents(file: File): void {
+  const clearUnsavedContents = (file: File): void => {
     if (_unsavedContentsFiles.delete(vue.toRaw(file))) {
       ++_unsavedContentsFilesVersion.value;
     }
-  }
+  };
 
-  function hasUnsavedContents(file: File): boolean {
+  const hasUnsavedContents = (file: File): boolean => {
     void _unsavedContentsFilesVersion.value; // Track changes to the unsaved contents files.
 
     return _unsavedContentsFiles.has(vue.toRaw(file));
-  }
+  };
 
   return {
     clearUnsavedContents,
