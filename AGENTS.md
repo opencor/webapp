@@ -101,7 +101,7 @@ When adding to or changing the API of our component (i.e. its props, events, and
 
 # Code conventions
 
-`bun conventions:check` checks some of these conventions (see `src/renderer/scripts/conventions.check.ts`): trailing spaces and final newlines, the comma after "e.g." and none after "i.e.", the labelling and alignment of notes, the empty line between a comment and the code to which it applies, and the rules for constants and variables (but it relies on the name of an array or object, i.e. it does not report one that is never changed and yet is not in UPPER_SNAKE_CASE). The others (e.g., British English, the Oxford comma, arrow functions, and filling comments to 120 columns) need checking by hand.
+`bun conventions:check` checks some of these conventions (see `src/renderer/scripts/conventions.check.ts`): trailing spaces and final newlines, the comma after "e.g." and none after "i.e.", the labelling and alignment of notes, the empty line between a comment and the code to which it applies, comments that go over 120 columns, and the rules for constants and variables (but it relies on the name of an array or object, i.e. it does not report one that is never changed and yet is not in UPPER_SNAKE_CASE). The others (e.g., British English, the Oxford comma, arrow functions, and filling comments to as close to 120 columns as possible) need checking by hand.
 
 If you come across some existing code that does not follow these conventions, then say so, but do not fix it unless it is part of what you are changing or you are asked to.
 

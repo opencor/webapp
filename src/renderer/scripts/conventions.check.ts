@@ -5,7 +5,8 @@
 //    there is no comma after "i.e.";
 //  - in the comments of our code (i.e. not our Markdown files), a note is labelled "Note:" if it is the only one of its
 //    comment and "Note #1:", "Note #2:", etc. otherwise, and its continuation lines are aligned under its text;
-//  - in our code, an empty line separates a comment from the code to which it applies; and
+//  - in our code, an empty line separates a comment from the code to which it applies, and a comment does not go over
+//    120 columns; and
 //  - in our JavaScript, TypeScript, and Vue files:
 //     - a constant is named in UPPER_SNAKE_CASE;
 //     - within a group of declarations, constants come first (unless they depend on another variable of their group);
@@ -37,6 +38,7 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript-6';
 import { parse as parseVue } from 'vue/compiler-sfc';
 
+const MAX_COMMENT_WIDTH = 120;
 const UPPER_SNAKE_CASE = /^[A-Z][A-Z0-9_]*$/;
 const HASH_COMMENT_FILES = /\.(gitignore|htaccess|stylelintignore|toml|yml)$|(^|\/)CMakeLists\.txt$/;
 const SCRIPT_FILES = /\.(js|mjs|ts)$/;
@@ -226,6 +228,22 @@ const fileCommentRanges = (
   return { codeRanges: cssCommentRanges(contents), htmlRanges: [[0, contents.length]] };
 };
 
+// The ranges (i.e. start and end positions) of all the comments of the given contents of the given file.
+// Note: in a file with `#` comments and in a C++ file, this doesn't include the comments at the end of a line of code.
+
+const commentRanges = (file: string, contents: string): [start: number, end: number][] => {
+  const { codeRanges, htmlRanges } = fileCommentRanges(file, contents);
+  const matchRanges = (regex: RegExp): [start: number, end: number][] =>
+    [...contents.matchAll(regex)].map((match: RegExpExecArray) => [match.index, match.index + match[0].length]);
+
+  return [
+    ...(codeRanges ?? matchRanges(/(?<=^[ \t]*)#.*$/gm)),
+    ...matchRanges(/<!--[\s\S]*?-->/g).filter(([start]) =>
+      htmlRanges.some(([rangeStart, rangeEnd]) => rangeStart <= start && start < rangeEnd)
+    )
+  ];
+};
+
 // The comments of the given contents of the given file, as lists of lines without their comment marker (i.e. `//`, `*`,
 // or `#`), along with the number of the first line of each comment.
 // Note: the lines of an HTML comment (in a Vue or HTML file) have no comment marker, so we only drop the line that
@@ -357,8 +375,6 @@ const checkNotes = (file: string, contents: string): void => {
 //          it starts, i.e. with "TODO: enable " (see COMMENTED_OUT_CODE) or, in a template, with an element.
 
 const checkCommentSpacing = (file: string, contents: string): void => {
-  const { codeRanges, htmlRanges } = fileCommentRanges(file, contents);
-
   const lineEnd = (position: number): number => {
     const res = contents.indexOf('\n', position);
 
@@ -368,13 +384,7 @@ const checkCommentSpacing = (file: string, contents: string): void => {
   // The end of our comments that are on lines of their own, per start.
 
   const comments = new Map(
-    [
-      ...(codeRanges ??
-        [...contents.matchAll(/#.*/g)].map((match): [number, number] => [match.index, match.index + match[0].length])),
-      ...[...contents.matchAll(/<!--[\s\S]*?-->/g)]
-        .map((match): [number, number] => [match.index, match.index + match[0].length])
-        .filter(([start]) => htmlRanges.some(([rangeStart, rangeEnd]) => rangeStart <= start && start < rangeEnd))
-    ].filter(
+    commentRanges(file, contents).filter(
       ([start, end]) =>
         contents.slice(contents.lastIndexOf('\n', start) + 1, start).trim() === '' &&
         contents.slice(end, lineEnd(end)).trim() === ''
@@ -400,6 +410,36 @@ const checkCommentSpacing = (file: string, contents: string): void => {
         `${file}:${contents.slice(0, end).split('\n').length}: no empty line between a comment and the code to which it applies.`
       );
     }
+  }
+};
+
+// Check that the comments of the given contents of the given file do not go over MAX_COMMENT_WIDTH columns.
+// Note #1: we check where a comment ends on a line rather than the length of that line, since a comment may be followed
+//          by some code, the width of which is for our formatters to check.
+// Note #2: a directive for a tool and some code that has been commented out cannot be filled like some text, and a line
+//          without a space in its text (e.g., a long URL) cannot be broken, so we don't check them.
+
+const checkCommentWidth = (file: string, contents: string): void => {
+  for (const [start, end] of commentRanges(file, contents)) {
+    const comment = contents.slice(start, end);
+
+    if (DIRECTIVE.test(comment) || COMMENTED_OUT_CODE.test(comment)) {
+      continue;
+    }
+
+    const firstLine = contents.slice(0, start).split('\n').length;
+    const precedingText = contents.slice(contents.lastIndexOf('\n', start - 1) + 1, start);
+
+    comment.split('\n').forEach((line: string, index: number) => {
+      // Note: we count characters rather than UTF-16 code units, so that, say, an emoji doesn't count twice.
+
+      const width = [...(index === 0 ? precedingText + line : line)].length;
+      const text = line.replace(/^\s*(\/\/|\/\*+|\*(?!\/)|<!--|#)?/, '').replace(/(\*\/|-->)$/, '');
+
+      if (width > MAX_COMMENT_WIDTH && /\s/.test(text.trim())) {
+        issues.push(`${file}:${firstLine + index}: comment over ${MAX_COMMENT_WIDTH} columns (${width}).`);
+      }
+    });
   }
 };
 
@@ -1131,6 +1171,7 @@ for (const file of gitLsFiles.stdout.toString().split('\0').filter(Boolean)) {
   ) {
     checkNotes(file, contents);
     checkCommentSpacing(file, contents);
+    checkCommentWidth(file, contents);
   }
 
   if (SCRIPT_FILES.test(file) || file.endsWith('.vue')) {
