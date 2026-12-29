@@ -50,6 +50,7 @@
     "build:stats": "STATS=true vite build && bun scripts/generate.version.ts",
     "changelog:check": "bun scripts/changelog.check.ts",
     "clean": "bun scripts/clean.ts",
+    "conventions:check": "bun scripts/conventions.check.ts",
     "dependencies:update": "bun scripts/dependencies.update.ts",
     "dev": "vite dev",
     "format": "bunx --bun biome format --fix --max-diagnostics=none",
