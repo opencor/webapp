@@ -9,6 +9,10 @@
       {
         "type": "improved",
         "description": "Upgraded libOpenCOR to version 2.20261229.0."
+      },
+      {
+        "type": "fixed",
+        "description": "In the **Interactive Simulation Experiment** view, the last colour that can be chosen for a run is now called Grey rather than Gray."
       }
     ]
   },
