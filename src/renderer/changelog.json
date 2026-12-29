@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.20261229.1",
+    "changes": [
+      {
+        "type": "improved",
+        "description": "Some internal improvements, with no visible changes."
+      }
+    ]
+  },
+  {
     "version": "1.20261229.0",
     "changes": [
       {
