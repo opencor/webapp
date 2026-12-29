@@ -97,6 +97,7 @@ When adding to or changing the API of our component (i.e. its props, events, and
 - Each change has a `type` (`added`, `removed`, `improved`, or `fixed`, in that order) and a `description`, which can only use `` `code` ``, `**bold**`, and `*italic*`, without nesting them.
 - Describe what changes for our users, in one sentence and in their terms, not how it was done. Leave out what they cannot notice (e.g., refactoring) and what was both introduced and fixed in the branch.
 - Mention an upgrade of libOpenCOR (e.g., `Upgraded libOpenCOR to version X.YYYYMMDD.Z.`).
+- If all of this leaves nothing to mention, then, since an entry cannot be empty, give it a generic change that matches what was done: `improved` with `Some internal improvements, with no visible changes.` and/or `fixed` with `Some internal fixes, with no visible changes.`. Remove any generic change if the entry later gets one that our users can notice.
 - Run `bun changelog:check`.
 
 # Code conventions
