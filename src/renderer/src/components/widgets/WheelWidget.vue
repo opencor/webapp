@@ -70,6 +70,8 @@ import * as vue from 'vue';
 
 import type { WheelProps } from '../../common/vueCommon';
 
+const position = defineModel<number>({ required: true });
+
 const props = defineProps<WheelProps>();
 
 const WHEEL_WIDTH = 120;
@@ -96,8 +98,6 @@ const SCROLL_RANGE = 1500; // How much our wheel must be scrolled (in pixels) to
 const LINE_HEIGHT = 16; // Height of a line (in pixels), for scrolls that are expressed in lines (e.g., in Firefox).
 const KEY_STEP = 0.02;
 const PAGE_KEY_STEP = 0.1;
-
-const position = defineModel<number>({ required: true });
 
 // Our number of steps, if any, which must be a whole number that is at least one (e.g., not 0 or 2.5).
 

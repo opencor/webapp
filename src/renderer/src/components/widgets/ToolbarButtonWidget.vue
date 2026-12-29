@@ -64,10 +64,10 @@ import type { ToolbarButtonProps } from '../../common/vueCommon';
 //          hovered, focused, or pressed anew (so that it can, for instance, give some feedback again). Escape is
 //          otherwise left to do what it normally does (e.g., remove the keyboard focus, see OpenCOR.vue).
 
+const props = defineProps<ToolbarButtonProps>();
+
 const TOOLTIP_OFFSET = 6; // Distance between our button and our tooltip (see .toolbar-button-tooltip below).
 const TOOLTIP_MARGIN = 4; // Minimum distance between our tooltip and the edges of the window.
-
-const props = defineProps<ToolbarButtonProps>();
 
 const buttonRef = vue.useTemplateRef<HTMLButtonElement>('buttonRef');
 const tooltipSuppressed = vue.ref<boolean>(false);
