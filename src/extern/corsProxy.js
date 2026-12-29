@@ -60,14 +60,17 @@ const MAX_XML_PROLOG_SIZE = 1024 * 1024; // 1 MB.
 // Note: the prolog of an XML file (i.e. its XML declaration, processing instructions, comments, and document type
 //       declaration) may be longer than SNIFF_SIZE (e.g., because of a long licence comment), in which case we read up
 //       to MAX_XML_PROLOG_SIZE of it to find its root element (see forwardRequest()).
+
 const MAX_CSV_HEAD_SIZE = 1024 * 1024; // 1 MB.
 // Note: the header and first row of data of a CSV file may be longer than SNIFF_SIZE (e.g., because it has thousands of
 //       columns), in which case we read up to MAX_CSV_HEAD_SIZE of it to check them (see forwardRequest()).
+
 const MAX_SIZE = 32 * 1024 * 1024; // 32 MB.
 // Note: an OMEX file, as well as some content which size we don't know in advance, needs to be fully read (see
 //       forwardRequest()), which means holding two copies of it (i.e. the chunks we read and their concatenation, see
 //       readChunks()), so MAX_SIZE must be small enough for at least two copies of it to fit in the memory available to
 //       a Cloudflare Worker (i.e. 128 MB).
+
 const MAX_LIBOPENCOR_SIZE = 128 * 1024 * 1024; // 128 MB.
 // Note: libOpenCOR's WebAssembly module may be larger than MAX_SIZE, but a libOpenCOR file is always streamed (see
 //       forwardRequest()), so we never hold a copy of it and can therefore allow it to be larger than the memory
