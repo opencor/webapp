@@ -8,6 +8,10 @@
       },
       {
         "type": "improved",
+        "description": "The README file of OpenCOR's component now documents its `addExternalData()` method and its `externalData`, `file`, and `simulationData` events."
+      },
+      {
+        "type": "improved",
         "description": "Upgraded libOpenCOR to version 2.20261229.0."
       },
       {
@@ -31,15 +35,6 @@
       {
         "type": "improved",
         "description": "In the **Interactive Simulation Experiment** view, showing or hiding the legend of a plot now shows or hides the legend of all the plots."
-      }
-    ]
-  },
-  {
-    "version": "1.20261214.1",
-    "changes": [
-      {
-        "type": "added",
-        "description": "Our CI/CD workflows now check that the changelog has an entry for the current version of OpenCOR and that it is well formed."
       }
     ]
   },
@@ -164,7 +159,7 @@
     "changes": [
       {
         "type": "added",
-        "description": "In the **Interactive Simulation Experiment** view, the X and Y axes of the graph panels that plot the same values are now linked, i.e. zooming or panning one graph panel also zooms or pans the others, and hovering one graph panel also shows its hover tooltip in the others. Linked axes can be unlinked using the new **Linked** item of the **X axis** and **Y axis** submenus of the context menu of a graph panel."
+        "description": "In the **Interactive Simulation Experiment** view, the X and Y axes of the graph panels that plot the same values are now linked, i.e. zooming or panning one graph panel also zooms or pans the others, and hovering one graph panel also shows its hover tooltip in the others, unless they are unlinked using the new **Linked** item of the **X axis** and **Y axis** submenus of the context menu of a graph panel."
       },
       {
         "type": "added",
